@@ -37,9 +37,10 @@ const ROUTES = [
   '/partner-clubs/',
   '/partner-clubs/sawtooth-ultimate/',
   '/battle-of-idaho/',
+  '/battle-of-idaho-2026/',
   '/battle-of-idaho/battle-of-idaho-sponsorship/',
-  '/battle-of-idaho/teams/',
   '/battle-of-idaho/player-packet/',
+  '/big-sky-brawl/',
   // Google Ads landing pages. Unlinked from the navigation, audited like any
   // other route.
   '/battle-of-idaho/free-agent/',

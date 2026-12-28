@@ -1,0 +1,35 @@
+name: Frontend QA Gate & Discord Alert
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  qa-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for Playwright QA gate
+        run: npx playwright-core install chromium
+
+      - name: Run build, 10,000-check QA gate & notify Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          if [ ! -x "$CHROME_PATH" ]; then
+            export CHROME_PATH=$(node -e "import('playwright-core').then(p => console.log(p.chromium.executablePath()))")
+          fi
+          node scripts/notify-discord.mjs --always

@@ -43,23 +43,18 @@ export const navSections: NavSection[] = [
   },
   {
     href: '/battle-of-idaho/',
-    label: 'Battle of Idaho',
-    summary: 'Idaho’s largest ultimate frisbee tournament.',
+    label: 'Tournaments',
+    summary: 'Annual fall and spring tournaments in the Treasure Valley.',
     children: [
       {
         href: '/battle-of-idaho/',
-        label: '2026 Battle of Idaho',
-        summary: 'Dates, divisions, schedule, and registration.',
+        label: 'Battle of Idaho',
+        summary: 'Annual fall 3-division tournament at Heroes Park in Meridian.',
       },
       {
-        href: '/battle-of-idaho/teams/',
-        label: 'Teams',
-        summary: 'The teams signed up so far.',
-      },
-      {
-        href: '/battle-of-idaho/battle-of-idaho-sponsorship/',
-        label: 'Battle of Idaho Sponsorship',
-        summary: 'Underwrite the tournament.',
+        href: '/big-sky-brawl/',
+        label: 'Big Sky Brawl',
+        summary: 'Early-season college club tournament (Open & Women’s).',
       },
     ],
   },

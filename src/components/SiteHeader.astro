@@ -25,7 +25,9 @@ const path = Astro.url.pathname.endsWith('/')
  */
 const activeSection = navSections.find(
   (section) =>
-    section.href !== '/' && path.startsWith(section.href),
+    section.href !== '/' &&
+    (path.startsWith(section.href) ||
+      (section.children?.some((child) => path.startsWith(child.href)) ?? false)),
 );
 
 const activeHref = activeSection?.href;
@@ -108,7 +110,7 @@ const activeChildren = activeSection?.children ?? [];
               {section.children && (
                 <ul class="masthead__sublist">
                   {section.children
-                    .filter((child) => child.href !== section.href)
+                    .filter((child) => child.href !== section.href || child.label !== section.label)
                     .map((child) => (
                       <li>
                         <a

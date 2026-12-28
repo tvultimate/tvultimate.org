@@ -12,6 +12,8 @@
     "astro": "astro",
     "test": "node scripts/test.mjs",
     "test:dev": "node scripts/test.mjs --base http://localhost:4321",
+    "test:notify": "node scripts/notify-discord.mjs",
+    "test:notify:always": "node scripts/notify-discord.mjs --always",
     "generate-types": "wrangler types"
   },
   "dependencies": {

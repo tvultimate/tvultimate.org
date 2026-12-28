@@ -1,0 +1,257 @@
+---
+/**
+ * Big Sky Brawl — early-season college club tournament (Open & Women's).
+ */
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Card from '../../components/ui/Card.astro';
+import Grid from '../../components/ui/Grid.astro';
+import Button from '../../components/ui/Button.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { bigSkyBrawl, bsbHighlights, bsbDetails } from '../../data/bigSkyBrawl';
+import { contact, links } from '../../data/org';
+---
+
+<BaseLayout
+  title={`${bigSkyBrawl.title} — Treasure Valley Ultimate`}
+  description="Big Sky Brawl early-season college club ultimate tournament in Meridian, Idaho. Open and Women's divisions from the NW and SW regions."
+>
+  <PageHero
+    eyebrow={bigSkyBrawl.eyebrow}
+    title={bigSkyBrawl.title}
+    lede={bigSkyBrawl.lede}
+  >
+    <ul class="bsb__hero-meta">
+      <li class="bsb__hero-meta-item">
+        <span class="bsb__hero-meta-icon"><Icon name="calendar" /></span>
+        {bigSkyBrawl.targetDates}
+      </li>
+      <li class="bsb__hero-meta-item">
+        <span class="bsb__hero-meta-icon"><Icon name="pin" /></span>
+        {bigSkyBrawl.location}, {bigSkyBrawl.city}
+      </li>
+      <li class="bsb__hero-meta-item">
+        <span class="bsb__hero-meta-icon"><Icon name="users" /></span>
+        {bigSkyBrawl.divisionsSummary}
+      </li>
+    </ul>
+
+    <div class="bsb__hero-actions">
+      <Button href="#questions" variant="solid" size="lg">
+        Inquire about bids
+      </Button>
+      <Button href={links.discord} variant="quiet" size="lg" external>
+        Join Discord for updates
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Key details -->
+  <Section tone="page">
+    <Container>
+      <SectionHeader
+        eyebrow="Tournament overview"
+        title="Early-season competition for NW & SW college clubs"
+        lede="Built to keep college ultimate affordable and accessible while giving teams meaningful games ahead of the Spring Series."
+      />
+
+      <Grid min="17rem">
+        {
+          bsbDetails.map((item) => (
+            <Card as="article" class="bsb__card">
+              <h3 class="bsb__card-title">{item.title}</h3>
+              <p class="bsb__card-body">{item.body}</p>
+            </Card>
+          ))
+        }
+      </Grid>
+
+      <ul class="bsb__stats">
+        {
+          bsbHighlights.map((stat) => (
+            <li class="bsb__stat">
+              <span class="bsb__stat-value">{stat.value}</span>
+              <span class="bsb__stat-unit">{stat.unit}</span>
+              <span class="bsb__stat-label">{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+
+  <!-- Venue -->
+  <Section tone="sunken">
+    <Container>
+      <SectionHeader
+        eyebrow="Location"
+        title="Heroes Park, Meridian"
+        lede={`${bigSkyBrawl.address} — both Open and Women's divisions play on the same complex all weekend.`}
+      />
+      <Button href={links.maps} variant="outline" size="md" external>
+        Open Heroes Park in Google Maps
+      </Button>
+    </Container>
+  </Section>
+
+  <!-- Questions & bid interest -->
+  <Section id="questions" tone="inverse">
+    <Container>
+      <div class="bsb__contact">
+        <div>
+          <Eyebrow>Questions & Bid Interest</Eyebrow>
+          <h2 class="bsb__contact-title">Interested in bringing your college team?</h2>
+          <p class="bsb__contact-text">
+            Reach out for bid availability, sanctioning updates, or tournament
+            logistics at{' '}
+            <a class="bsb__link" href={`mailto:${contact.general.email}`}>
+              {contact.general.email}
+            </a>{' '}
+            or connect with us on Discord.
+          </p>
+        </div>
+
+        <div class="bsb__contact-actions">
+          <Button href={`mailto:${contact.general.email}`} variant="solid" size="lg">
+            Email {contact.general.email}
+          </Button>
+          <Button href={links.discord} variant="quiet" size="lg" external>
+            Join Discord
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .bsb__hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    list-style: none;
+  }
+
+  .bsb__hero-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-pine-200);
+  }
+
+  .bsb__hero-meta-icon {
+    color: var(--color-sunset-300);
+  }
+
+  .bsb__hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+
+  .bsb__card {
+    align-content: start;
+    block-size: 100%;
+  }
+
+  .bsb__card-title {
+    font-size: var(--text-lg);
+  }
+
+  .bsb__card-body {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .bsb__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: 0;
+    margin: var(--space-6) 0 0;
+    list-style: none;
+  }
+
+  .bsb__stat {
+    display: grid;
+    gap: 0.125rem;
+    align-content: start;
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .bsb__stat-value {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bsb__stat-unit {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-warm);
+  }
+
+  .bsb__stat-label {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .bsb__contact {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .bsb__contact-title {
+    font-size: var(--text-2xl);
+    margin-block: var(--space-3) var(--space-3);
+  }
+
+  .bsb__contact-text {
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-pine-100);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .bsb__contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  /* 24px minimum tap target (WCAG 2.5.8). */
+  .bsb__link {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: 650;
+    color: var(--color-disc-300);
+  }
+
+  @media (min-width: 48rem) {
+    .bsb__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

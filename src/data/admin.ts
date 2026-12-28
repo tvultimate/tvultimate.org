@@ -57,6 +57,15 @@ const pageGroup: AdminGroup = {
       })),
     ]),
     {
+      label: '2026 Battle of Idaho (archived)',
+      href: '/battle-of-idaho-2026/',
+      note: 'Out of navigation · kept live and crawlable for existing links',
+    },
+    {
+      label: 'Battle of Idaho Sponsorship',
+      href: '/battle-of-idaho/battle-of-idaho-sponsorship/',
+    },
+    {
       label: '404',
       href: '/404/',
       note: 'The not-found page, served for any missing URL',

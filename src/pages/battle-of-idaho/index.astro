@@ -1,10 +1,8 @@
 ---
 /**
- * 2026 Battle of Idaho — the flagship tournament.
+ * Battle of Idaho — general tournament overview & 2027 planning page.
  *
- * Divisions lead the page: a captain arrives knowing their division, their
- * schedule, and where the living documents are. The divisions selector is a
- * React island because it keeps one division's detail in the DOM at a time.
+ * The 2026 event details remain archived at `/battle-of-idaho-2026/`.
  */
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -14,48 +12,43 @@ import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import Button from '../../components/ui/Button.astro';
 import Card from '../../components/ui/Card.astro';
+import Grid from '../../components/ui/Grid.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
 import PricingTiers from '../../components/sections/tournament/PricingTiers.astro';
-import FoodVendors from '../../components/sections/tournament/FoodVendors.astro';
 import SponsorWall from '../../components/sections/tournament/SponsorWall.astro';
-import DivisionTabs from '../../components/react/DivisionTabs';
 import {
-  tournament,
-  divisions,
-  stats,
-  pricing,
-  youthPricingNote,
-  freeAgentPolicy,
-  gameRules,
-  scheduleNote,
+  battleOverview,
+  overviewStats,
+  overviewDivisions,
+  overviewPricing,
+  plan2027Note,
   amenities,
-  foodVendors,
-  foodIntro,
-  housing,
+  freeAgentPolicy,
   fundraising,
+  housing,
   directors,
-} from '../../data/tournament';
+} from '../../data/battleOfIdaho';
 import { contact, links } from '../../data/org';
 ---
 
 <BaseLayout
-  title={`${tournament.name} ${tournament.year} — Treasure Valley Ultimate`}
-  description={`${tournament.tagline}. ${tournament.dates} at ${tournament.location}, ${tournament.address}.`}
+  title={`${battleOverview.title} — Treasure Valley Ultimate`}
+  description={`${battleOverview.tagline}. Annual 3-division fall tournament at ${battleOverview.location} in Meridian, Idaho.`}
 >
   <PageHero
-    eyebrow={`${tournament.edition} · ${tournament.year}`}
-    title={tournament.name}
-    lede={tournament.intro}
+    eyebrow={battleOverview.eyebrow}
+    title={battleOverview.title}
+    lede={battleOverview.lede}
   >
     <ul class="boi__hero-meta">
       <li class="boi__hero-meta-item">
         <span class="boi__hero-meta-icon"><Icon name="calendar" /></span>
-        {tournament.dates}
+        {battleOverview.targetDates}
       </li>
       <li class="boi__hero-meta-item">
         <span class="boi__hero-meta-icon"><Icon name="pin" /></span>
-        {tournament.location}, Meridian
+        {battleOverview.location}, {battleOverview.city}
       </li>
       <li class="boi__hero-meta-item">
         <span class="boi__hero-meta-icon"><Icon name="users" /></span>
@@ -64,11 +57,8 @@ import { contact, links } from '../../data/org';
     </ul>
 
     <div class="boi__hero-actions">
-      <Button href={links.battleRegistration} variant="solid" size="lg" external>
-        Register
-      </Button>
-      <Button href={links.discord} variant="quiet" size="lg" external>
-        Join the Discord for updates
+      <Button href="#questions" variant="solid" size="lg">
+        Ask a question
       </Button>
       <Button
         href="/battle-of-idaho/battle-of-idaho-sponsorship/"
@@ -77,54 +67,37 @@ import { contact, links } from '../../data/org';
       >
         Sponsor the event
       </Button>
+      <Button href={links.discord} variant="quiet" size="lg" external>
+        Join Discord for 2027 updates
+      </Button>
     </div>
   </PageHero>
 
-  <!-- Divisions, schedules, and the living documents -->
+  <!-- Overview & 2027 plan -->
   <Section id="divisions" tone="page">
     <Container>
-      <SectionHeader title="Division Information" />
+      <SectionHeader
+        eyebrow="Three divisions · Max 12 teams per division"
+        title="How Battle of Idaho works"
+        lede={plan2027Note}
+      />
 
-      <div class="boi__divisions">
-        <DivisionTabs
-          client:visible
-          divisions={divisions}
-          gameRules={gameRules}
-          scheduleHref={links.battleSchedule}
-          scheduleNote={scheduleNote}
-        />
-      </div>
-
-      <div class="boi__resources">
-        <Card as="section" class="boi__resource">
-          <p class="boi__resource-eyebrow">Game schedule</p>
-          <h3 class="boi__resource-title">Not final until Wednesday at 11:59 PM</h3>
-          <p class="boi__resource-text">
-            The draw is live while teams are still registering. Check back after
-            registration closes for the final schedule.
-          </p>
-          <Button href={links.battleSchedule} variant="outline" size="md" external>
-            View the game schedule
-          </Button>
-        </Card>
-
-        <Card as="section" class="boi__resource">
-          <p class="boi__resource-eyebrow">Player packet</p>
-          <h3 class="boi__resource-title">Everything for the weekend</h3>
-          <p class="boi__resource-text">
-            Schedule, rules, score reporting, medical support, parking, and venue
-            logistics in one living document.
-          </p>
-          <Button href={links.playerHandbook} variant="outline" size="md" external>
-            Open the player packet
-          </Button>
-        </Card>
-
-      </div>
+      <Grid min="17rem">
+        {
+          overviewDivisions.map((division) => (
+            <Card as="article" class="boi__division-card">
+              <p class="boi__division-duration">{division.duration}</p>
+              <h3 class="boi__division-title">{division.name}</h3>
+              <p class="boi__division-who">{division.who}</p>
+              <p class="boi__division-summary">{division.summary}</p>
+            </Card>
+          ))
+        }
+      </Grid>
 
       <ul class="boi__stats">
         {
-          stats.map((stat) => (
+          overviewStats.map((stat) => (
             <li class="boi__stat">
               <span class="boi__stat-value">{stat.value}</span>
               <span class="boi__stat-unit">{stat.unit}</span>
@@ -136,23 +109,25 @@ import { contact, links } from '../../data/org';
     </Container>
   </Section>
 
-  <!-- Cost & registration -->
+  <!-- Pricing -->
   <Section tone="raised">
     <Container>
-      <SectionHeader eyebrow="Cost & registration" title="Bring your own team, support Idaho Ultimate" />
+      <SectionHeader
+        eyebrow="Registration pricing"
+        title="Bring your own team, support Idaho Ultimate"
+      />
       <p class="boi__lede">{fundraising}</p>
-      <PricingTiers tiers={[...pricing]} />
-      <p class="boi__pricing-note">{youthPricingNote}</p>
+      <PricingTiers tiers={[...overviewPricing]} />
       <p class="boi__footnote">{freeAgentPolicy}</p>
     </Container>
   </Section>
 
-  <!-- Amenities & housing -->
+  <!-- On site & travel -->
   <Section tone="sunken">
     <Container>
       <SectionHeader
-        eyebrow="Amenities & housing"
-        title="We take care of the details"
+        eyebrow="Venue & travel"
+        title="Heroes Park in Meridian"
       />
       <div class="split">
         <div>
@@ -169,33 +144,63 @@ import { contact, links } from '../../data/org';
               ))
             }
           </ul>
-
-          <h3 class="boi__subhead boi__subhead--spaced">Food trucks</h3>
-          <FoodVendors vendors={foodVendors} intro={foodIntro} />
         </div>
 
         <div>
           <h3 class="boi__subhead">Where to stay</h3>
           <p class="boi__lede">{housing}</p>
+          <p class="boi__address">
+            <strong>{battleOverview.location}</strong> — {battleOverview.address}
+          </p>
         </div>
       </div>
     </Container>
   </Section>
 
-  <!-- Contact & directors -->
-  <Section tone="inverse">
+  <!-- Sponsors -->
+  <Section id="sponsors" tone="page">
+    <Container>
+      <SectionHeader
+        eyebrow="Sponsor the tournament"
+        title="Partner with Battle of Idaho"
+        lede="Local business sponsorships keep team and youth entry fees accessible while funding ultimate frisbee across the Treasure Valley."
+      />
+      <SponsorWall sponsors={battleOverview.sponsors} />
+      <p class="boi__thanks-actions">
+        <Button
+          href="/battle-of-idaho/battle-of-idaho-sponsorship/"
+          variant="solid"
+          size="lg"
+        >
+          Sponsor Battle of Idaho
+        </Button>
+      </p>
+    </Container>
+  </Section>
+
+  <!-- Questions & contact -->
+  <Section id="questions" tone="inverse">
     <Container>
       <div class="boi__contact">
         <div>
-          <Eyebrow>Contact Information</Eyebrow>
-          <h2 class="boi__contact-title">Questions before you sign up?</h2>
+          <Eyebrow>Questions?</Eyebrow>
+          <h2 class="boi__contact-title">Reach out to our tournament team</h2>
           <p class="boi__contact-text">
-            For any questions please reach out to us at{' '}
+            Planning to bring a team for 2027, interested in sponsoring, or have
+            questions about divisions or free agency? Email us at{' '}
             <a class="boi__link" href={`mailto:${contact.battle.email}`}>
               {contact.battle.email}
-            </a>
-            .
+            </a>{' '}
+            or hop into our Discord community for announcements.
           </p>
+          <div class="boi__contact-actions">
+            <Button href={`mailto:${contact.battle.email}`} variant="solid" size="lg">
+              Email {contact.battle.email}
+            </Button>
+            <Button href={links.discord} variant="quiet" size="lg" external>
+              Join Discord
+            </Button>
+          </div>
         </div>
 
         <div class="boi__directors">
@@ -220,47 +225,6 @@ import { contact, links } from '../../data/org';
           </ul>
         </div>
       </div>
-
-      <div class="boi__final">
-        <p class="boi__final-title">Ready to battle?</p>
-        <p class="boi__final-lede">
-          Sign up today and help us grow the sport we love.
-        </p>
-        <div class="boi__final-actions">
-          <Button href={links.battleRegistration} variant="solid" size="lg" external>
-            Register a Team
-          </Button>
-          <Button
-            href={links.battleRegistration}
-            variant="quiet"
-            size="lg"
-            external
-          >
-            Register as a Free Agent
-          </Button>
-        </div>
-      </div>
-    </Container>
-  </Section>
-
-  <!-- Sponsors -->
-  <Section tone="page">
-    <Container>
-      <SectionHeader
-        eyebrow="Thank you"
-        title="Our sponsors"
-        lede={`${tournament.edition} ${tournament.name} runs on the support of these local businesses. Their sponsorship keeps entry fees low and every division open.`}
-      />
-      <SponsorWall sponsors={tournament.sponsors} />
-      <p class="boi__thanks-actions">
-        <Button
-          href="/battle-of-idaho/battle-of-idaho-sponsorship/"
-          variant="outline"
-          size="lg"
-        >
-          Become a sponsor
-        </Button>
-      </p>
     </Container>
   </Section>
 </BaseLayout>
@@ -293,6 +257,35 @@ import { contact, links } from '../../data/org';
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-block-start: var(--space-4);
+  }
+
+  .boi__division-card {
+    align-content: start;
+    block-size: 100%;
+  }
+
+  .boi__division-duration {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-warm);
+  }
+
+  .boi__division-title {
+    font-size: var(--text-lg);
+  }
+
+  .boi__division-who {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .boi__division-summary {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
   }
 
   .boi__stats {
@@ -345,6 +338,12 @@ import { contact, links } from '../../data/org';
     max-inline-size: var(--layout-measure);
   }
 
+  .boi__address {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
   .boi__footnote {
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
@@ -355,68 +354,13 @@ import { contact, links } from '../../data/org';
     border-inline-start: var(--border-width-thick) solid var(--color-sunset-500);
   }
 
-  /*
-   * The youth rate is a footnote to the price list, not a third price card,
-   * so it reads smaller than the tiers it sits under.
-   */
-  .boi__pricing-note {
-    font-size: var(--text-xs);
-    line-height: var(--leading-relaxed);
-    color: var(--text-secondary);
-    max-inline-size: var(--layout-measure);
-    margin-block-start: var(--space-3);
-  }
-
-  /*
-   * Spacer so the tab island sits far enough down the page that `client:visible`
-   * only hydrates it once a reader actually reaches the divisions.
-   */
-  .boi__divisions {
-    margin-block-start: var(--space-5);
-  }
-
-  .boi__resources {
-    display: grid;
-    gap: var(--space-4);
-    margin-block-start: var(--space-6);
-  }
-
-  .boi__resource {
-    align-content: start;
-    block-size: 100%;
-  }
-
-  .boi__resource-eyebrow {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
-    color: var(--text-warm);
-  }
-
-  .boi__resource-title {
-    font-size: var(--text-lg);
-  }
-
-  .boi__resource-text {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--text-secondary);
-  }
-
   .split {
     display: grid;
     gap: var(--space-6);
   }
 
-  /* Column headings inside a split section, under its own h2. */
   .boi__subhead {
     font-size: var(--text-lg);
-  }
-
-  /* A second heading in the same column needs to clear the list above it. */
-  .boi__subhead--spaced {
-    margin-block-start: var(--space-6);
   }
 
   .boi__list {
@@ -445,14 +389,13 @@ import { contact, links } from '../../data/org';
     color: var(--text-accent);
   }
 
-  /* -------------------------------------------------------------
-   * Contact
-   * ----------------------------------------------------------- */
+  .boi__thanks-actions {
+    margin-block-start: var(--space-6);
+  }
 
   .boi__contact {
     display: grid;
     gap: var(--space-6);
-    margin-block-end: var(--space-section);
   }
 
   .boi__contact-title {
@@ -465,6 +408,13 @@ import { contact, links } from '../../data/org';
     line-height: var(--leading-relaxed);
     color: var(--color-pine-100);
     max-inline-size: var(--layout-measure);
+  }
+
+  .boi__contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
   }
 
   /* 24px minimum tap target (WCAG 2.5.8). */
@@ -515,71 +465,15 @@ import { contact, links } from '../../data/org';
     color: var(--color-pine-300);
   }
 
-  /* The director's own address, under their name and division. */
   .boi__director-email {
     font-size: var(--text-xs);
     font-weight: 600;
-    /* A long address must wrap rather than escape the column. */
     overflow-wrap: anywhere;
-  }
-
-  /* -------------------------------------------------------------
-   * Final CTA
-   * ----------------------------------------------------------- */
-
-  .boi__final {
-    display: grid;
-    gap: var(--space-3);
-    justify-items: center;
-    text-align: center;
-    padding: var(--space-6) var(--space-5);
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--color-sunset-600) 28%, transparent),
-      color-mix(in oklab, var(--color-pine-700) 40%, transparent)
-    );
-    border: var(--border-width) solid var(--line-inverse);
-    border-radius: var(--radius-xl);
-  }
-
-  .boi__final-title {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: 800;
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
-    color: var(--color-pine-50);
-  }
-
-  .boi__final-lede {
-    font-size: var(--text-md);
-    color: var(--color-pine-100);
-    max-inline-size: 34ch;
-  }
-
-  .boi__final-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    justify-content: center;
-    margin-block-start: var(--space-2);
-  }
-
-  /* -------------------------------------------------------------
-   * Sponsors
-   * ----------------------------------------------------------- */
-
-  .boi__thanks-actions {
-    margin-block-start: var(--space-6);
   }
 
   @media (min-width: 48rem) {
     .boi__stats {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .boi__resources {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .split {
