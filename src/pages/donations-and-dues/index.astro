@@ -14,6 +14,7 @@ import Card from '../../components/ui/Card.astro';
 import Grid from '../../components/ui/Grid.astro';
 import Button from '../../components/ui/Button.astro';
 import Icon from '../../components/ui/Icon.astro';
+import DonorSpotlight from '../../components/sections/DonorSpotlight.astro';
 import { donations } from '../../data/navigation';
 import { funds, fundOrder, contact } from '../../data/org';
 
@@ -73,6 +74,12 @@ const orderedFunds = fundOrder.map((key) => funds[key]);
           ))
         }
       </Grid>
+    </Container>
+  </Section>
+
+  <Section tone="page">
+    <Container>
+      <DonorSpotlight />
     </Container>
   </Section>
 

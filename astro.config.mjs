@@ -43,6 +43,10 @@ export default defineConfig({
             not something to hand a search engine.
           */
           'https://tvultimate.org/admin/',
+          /*
+            Hidden partner club draft page, excluded until added to navigation.
+          */
+          'https://tvultimate.org/partner-clubs/seven-devils/',
         ].includes(page),
     }),
   ],

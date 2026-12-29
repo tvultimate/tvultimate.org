@@ -114,6 +114,14 @@ export const images = {
   youthHuddle: '/img/youth-team-huddle.jpg',
   /** A youth player taking instruction from teammates. Clinic context. */
   youthCoaching: '/img/youth-coaching.jpg',
+
+  /** Seven Devils 2026 club photos and Donor Spotlight. */
+  sevenDevilsRegionals: '/img/seven-devils-regionals-2026.jpg',
+  sevenDevilsRoster: '/img/seven-devils-roster-2026.jpg',
+  sevenDevilsSectionals: '/img/seven-devils-sectionals-2026.jpg',
+  sevenDevilsSkitown: '/img/seven-devils-skitown-2026.jpg',
+  sevenDevilsSolstice: '/img/seven-devils-solstice-2026.jpg',
+  donorAndrewStevenson: '/img/donor-spotlight-andrew-stevenson.jpg',
 } as const;
 
 export const contact = {
@@ -121,7 +129,8 @@ export const contact = {
   admin: { label: 'Media & operations', email: 'admin@tvultimate.org' },
   youth: { label: 'Youth programs', email: 'youth@tvultimate.org' },
   battle: { label: 'Battle of Idaho', email: 'battleofidaho@tvultimate.org' },
-  sawtooth: { label: 'Sawtooth Ultimate', email: 'sawtoothultimateboise@gmail.com' },
+  sawtooth: { label: 'Sawtooth Ultimate', email: 'captains@sawtoothultimate.com' },
+  sevenDevils: { label: 'Seven Devils', email: 'sevendevilsultimate@gmail.com' },
 } as const;
 
 export const links = {
@@ -150,6 +159,7 @@ export const links = {
   playerHandbook:
     'https://docs.google.com/document/d/1zv5i6J52WtBqtTKxaavoATaKbedJOy8a5SBVwAYoVkQ/edit?tab=t.0',
   maps: 'https://maps.google.com/?q=Heroes+Park+Meridian+Idaho',
+  stevensonRealEstate: 'https://stevensonrealestateboise.com/',
 } as const;
 
 /**

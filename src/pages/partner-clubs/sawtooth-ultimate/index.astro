@@ -1,0 +1,376 @@
+---
+/**
+ * Sawtooth Ultimate — partner club overview and 2026 season snapshot.
+ * The 2025 year-in-review lives at `/partner-clubs/sawtooth-ultimate/2025/`.
+ */
+
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import SectionHeader from '../../../components/ui/SectionHeader.astro';
+import Button from '../../../components/ui/Button.astro';
+import Card from '../../../components/ui/Card.astro';
+import Eyebrow from '../../../components/ui/Eyebrow.astro';
+import SawtoothLogo from '../../../components/ui/SawtoothLogo.astro';
+import Stat from '../../../components/ui/Stat.astro';
+import DonorSpotlight from '../../../components/sections/DonorSpotlight.astro';
+import { sawtooth, sawtooth2026 } from '../../../data/clubs';
+import { contact, links, funds } from '../../../data/org';
+---
+
+<BaseLayout
+  title="Sawtooth Ultimate — Treasure Valley Ultimate"
+  description="Based in Boise, Sawtooth Ultimate represents the peak of men's competitive frisbee in Idaho."
+>
+  <PageHero>
+    <div class="saw-hero">
+      <div class="saw-hero__mark">
+        <SawtoothLogo version="mark" />
+      </div>
+      <div class="saw-hero__text">
+        <Eyebrow>Partner club</Eyebrow>
+        <h1 class="saw-hero__title">{sawtooth.name}</h1>
+        <p class="lede saw-hero__lede">{sawtooth.tagline}</p>
+      </div>
+    </div>
+  </PageHero>
+
+  <!-- About -->
+  <Section tone="page">
+    <Container>
+      <div class="about">
+        <div class="about__prose">
+          <h2 class="about__title">About the team</h2>
+          <p>{sawtooth.intro}</p>
+          <p>{sawtooth.mission}</p>
+        </div>
+
+        <div class="about__contact">
+          <Eyebrow>Get in Touch</Eyebrow>
+          <p class="about__contact-text">
+            Interested in playing? Fill out the current season interest form or email
+            our captains directly.
+          </p>
+          <div class="about__contact-actions">
+            <Button href={links.sawtoothTryout} size="lg" external>
+              Current Season Interest Form
+            </Button>
+            <a class="about__email" href={`mailto:${contact.sawtooth.email}`}>
+              {contact.sawtooth.email}
+            </a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 2026 Season -->
+  <Section tone="sunken">
+    <Container>
+      <SectionHeader
+        eyebrow={sawtooth2026.eyebrow}
+        title={sawtooth2026.title}
+        lede={sawtooth2026.summary}
+      />
+
+      <ul class="stats">
+        {
+          sawtooth2026.stats.map((stat) => (
+            <li class="stats__item">
+              <Stat value={stat.value} label={stat.label} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="season-grid">
+        <Card as="section" class="season-card">
+          <p class="season-card__eyebrow">2026 Leadership</p>
+          <h3 class="season-card__title">Captains</h3>
+          <ul class="season-card__list">
+            {sawtooth2026.captains.map((name) => <li>{name}</li>)}
+          </ul>
+        </Card>
+
+        <Card as="section" class="season-card">
+          <p class="season-card__eyebrow">2026 Schedule</p>
+          <h3 class="season-card__title">Tournaments</h3>
+          <ul class="season-card__list">
+            {
+              sawtooth2026.tournaments.map((t) => (
+                <li>
+                  <strong>{t.name}</strong> — {t.dates}
+                </li>
+              ))
+            }
+          </ul>
+        </Card>
+      </div>
+
+      <div class="archive-link">
+        <p class="archive-link__text">
+          Looking for our full 2025 year-in-review, community impact, and tournament
+          recaps?
+        </p>
+        <Button href="/partner-clubs/sawtooth-ultimate/2025/" variant="outline" size="md">
+          Read the 2025 Season Review
+        </Button>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Donor spotlight -->
+  <Section tone="page">
+    <Container>
+      <DonorSpotlight />
+    </Container>
+  </Section>
+
+  <!-- Support -->
+  <Section tone="page">
+    <Container>
+      <div class="support on-inverse">
+        <div class="support__body">
+          <Eyebrow>Support the team</Eyebrow>
+          <h2 class="support__title">Back Sawtooth's season</h2>
+          <p class="support__text">{funds.sawtooth.blurb}</p>
+        </div>
+        <div class="support__actions">
+          <Button href={links.sawtoothTryout} size="lg" external>
+            Play for Sawtooth
+          </Button>
+          <Button href="/donations-and-dues/sawtooth-donations/" variant="outline" size="lg">
+            Donate to the team
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .saw-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .saw-hero__mark {
+    flex: none;
+    inline-size: 5.5rem;
+  }
+
+  .saw-hero__text {
+    display: grid;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .saw-hero__title {
+    font-size: var(--text-3xl);
+    color: var(--color-pine-50);
+  }
+
+  .saw-hero__lede {
+    color: var(--color-pine-200);
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .about__prose {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .about__title {
+    font-size: var(--text-xl);
+  }
+
+  .about__prose p {
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .about__contact {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    justify-items: start;
+    padding: var(--space-5);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about__contact-text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .about__contact-actions {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: stretch;
+    min-inline-size: 0;
+  }
+
+  .about__contact-actions > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .about__email {
+    display: inline-block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-accent);
+    padding-block: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: 0;
+    margin: var(--space-6) 0 0;
+    list-style: none;
+  }
+
+  .stats__item {
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .season-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: var(--space-5);
+  }
+
+  .season-card {
+    align-content: start;
+  }
+
+  .season-card__eyebrow {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-warm);
+  }
+
+  .season-card__title {
+    font-size: var(--text-lg);
+  }
+
+  .season-card__list {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-4);
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .archive-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-start: var(--space-6);
+    padding: var(--space-5);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .archive-link__text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .support {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-5);
+    background: var(--surface-inverse);
+    border-radius: var(--radius-lg);
+  }
+
+  .support__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .support__title {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+  }
+
+  .support__text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-pine-200);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .support__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .saw-hero {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .saw-hero__mark {
+      inline-size: 7.5rem;
+    }
+
+    .saw-hero__title {
+      font-size: var(--text-4xl);
+    }
+
+    .about {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .season-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .support {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-6);
+      padding: var(--space-6);
+    }
+  }
+</style>

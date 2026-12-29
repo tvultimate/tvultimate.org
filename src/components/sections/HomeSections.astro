@@ -81,24 +81,20 @@ const ctas = {
   <Container>
     <div class="feature">
       <div class="feature__body">
-        <Eyebrow>{tournament.edition}</Eyebrow>
-        <h2 class="feature__title">{tournament.name} {tournament.year}</h2>
+        <Eyebrow>Annual Fall Tournament</Eyebrow>
+        <h2 class="feature__title">{tournament.name}</h2>
         <p class="feature__lede">{tournament.tagline}</p>
         <p class="feature__text">{tournament.intro}</p>
         <div class="feature__actions">
           <Button href="/battle-of-idaho/" variant="solid" size="lg">
             Tournament details
           </Button>
-          <Button href={links.battleRegistration} variant="quiet" size="lg" external>
-            Register a Team
-          </Button>
           <Button
-            href={links.battleRegistration}
+            href="/battle-of-idaho/battle-of-idaho-sponsorship/"
             variant="quiet"
             size="lg"
-            external
           >
-            Register as a Free Agent
+            Sponsor the event
           </Button>
         </div>
       </div>

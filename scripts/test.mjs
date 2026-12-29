@@ -36,6 +36,8 @@ const ROUTES = [
   '/',
   '/partner-clubs/',
   '/partner-clubs/sawtooth-ultimate/',
+  '/partner-clubs/sawtooth-ultimate/2025/',
+  '/partner-clubs/seven-devils/',
   '/battle-of-idaho/',
   '/battle-of-idaho-2026/',
   '/battle-of-idaho/battle-of-idaho-sponsorship/',

@@ -16,7 +16,6 @@ import Grid from '../../components/ui/Grid.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
 import PricingTiers from '../../components/sections/tournament/PricingTiers.astro';
-import SponsorWall from '../../components/sections/tournament/SponsorWall.astro';
 import {
   battleOverview,
   overviewStats,
@@ -163,9 +162,8 @@ import { contact, links } from '../../data/org';
       <SectionHeader
         eyebrow="Sponsor the tournament"
         title="Partner with Battle of Idaho"
-        lede="Local business sponsorships keep team and youth entry fees accessible while funding ultimate frisbee across the Treasure Valley."
+        lede="Local business sponsorships keep team and youth entry fees accessible while funding ultimate frisbee across the Treasure Valley. Sponsorships for our next tournament are open now."
       />
-      <SponsorWall sponsors={battleOverview.sponsors} />
       <p class="boi__thanks-actions">
         <Button
           href="/battle-of-idaho/battle-of-idaho-sponsorship/"

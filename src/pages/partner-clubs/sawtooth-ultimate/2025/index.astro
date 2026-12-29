@@ -1,0 +1,238 @@
+---
+/**
+ * Sawtooth Ultimate — 2025 season retrospective sub-page.
+ */
+
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/sections/PageHero.astro';
+import Section from '../../../../components/ui/Section.astro';
+import Container from '../../../../components/ui/Container.astro';
+import SectionHeader from '../../../../components/ui/SectionHeader.astro';
+import Button from '../../../../components/ui/Button.astro';
+import Stat from '../../../../components/ui/Stat.astro';
+import { sawtooth, sawtoothStats, sawtoothReport } from '../../../../data/clubs';
+---
+
+<BaseLayout
+  title="Sawtooth Ultimate: 2025 Season Review — Treasure Valley Ultimate"
+  description="Sawtooth Ultimate's 2025 season retrospective: 8-8 record, 51 players supported, 32 practices, and $1,200 donated back to the Treasure Valley ultimate community."
+>
+  <PageHero
+    eyebrow="Sawtooth Ultimate · Archive"
+    title="2025 Season Review"
+    lede="From the first practice to the final point at Regionals — competition, community impact, and investing back into Idaho ultimate."
+  >
+    <div class="back-action">
+      <Button href="/partner-clubs/sawtooth-ultimate/" variant="quiet" size="md">
+        Back to Sawtooth Ultimate
+      </Button>
+    </div>
+  </PageHero>
+
+  <Section tone="page">
+    <Container>
+      <ul class="stats">
+        {
+          sawtoothStats.map((stat) => (
+            <li class="stats__item">
+              <Stat value={stat.value} label={stat.label} />
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+
+  <Section tone="sunken">
+    <Container>
+      <SectionHeader
+        eyebrow="Year in review"
+        title={`${sawtooth.name}: 2025 in review`}
+        layout="split"
+      />
+
+      {
+        sawtoothReport.map((block) => (
+          <article class="block">
+            <header class="block__head">
+              <div class="block__heading">
+                <h3 class="block__title">{block.title}</h3>
+                <p class="block__summary">{block.summary}</p>
+              </div>
+            </header>
+
+            <ul class="block__highlights">
+              {block.highlights.map((highlight) => (
+                <li class="block__highlight">
+                  <span class="block__highlight-label">{highlight.label}</span>
+                  <span class="block__highlight-value">{highlight.value}</span>
+                  <span class="block__highlight-note">{highlight.note}</span>
+                </li>
+              ))}
+            </ul>
+
+            {block.details && (
+              <ul class="block__details">
+                {block.details.map((detail) => (
+                  <li class="block__detail">{detail}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .back-action {
+    margin-block-start: var(--space-4);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .stats__item {
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .block {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+    border-block-end: var(--border-width) solid var(--line-subtle);
+  }
+
+  .block:last-of-type {
+    border-block-end: 0;
+  }
+
+  .block__head {
+    display: grid;
+    gap: var(--space-2);
+    align-items: start;
+  }
+
+  .block__heading {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .block__title {
+    font-size: var(--text-xl);
+  }
+
+  .block__summary {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .block__highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .block__highlight {
+    display: grid;
+    gap: 0.125rem;
+    align-content: start;
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--surface-accent-soft);
+    border: var(--border-width) solid var(--line-accent);
+    border-radius: var(--radius-md);
+  }
+
+  .block__highlight-label {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .block__highlight-value {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .block__highlight-note {
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+    color: var(--text-secondary);
+  }
+
+  .block__details {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .block__detail {
+    position: relative;
+    margin: 0;
+    padding-inline-start: var(--space-4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .block__detail::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.6em;
+    inset-inline-start: 0;
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    background: var(--color-pine-400);
+    border-radius: 50%;
+  }
+
+  @media (min-width: 48rem) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .block {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .block__head,
+    .block__highlights {
+      grid-column: 1;
+    }
+
+    .block__details {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-content: start;
+    }
+  }
+</style>

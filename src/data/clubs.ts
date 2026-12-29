@@ -23,6 +23,47 @@ export const sawtooth = {
     'We strive for excellence on the field and regional impact off of it. As we climb the national rankings, we invite players to join our mission of high-level competition and community development.',
 } as const;
 
+export const sawtooth2026 = {
+  eyebrow: '2026 Season (In Progress)',
+  title: '2026 Season Snapshot',
+  summary:
+    'Building on 2025 with five regional tournaments, 32 on-field training sessions, and 33 players competing across the Northwest Region.',
+  captains: ['Dan White', 'Julian Colins', 'Jason Burner', 'Emmett Poole'],
+  stats: [
+    { value: '14–13', label: '2026 USAU Record (Rank #89)' },
+    { value: '5', label: 'Tournaments played' },
+    { value: '32', label: 'On-field sessions (23 practices, 5 light, 3 scrims, 1 mini camp)' },
+    { value: '33', label: 'Players who competed at tournaments' },
+  ],
+  tournaments: [
+    { name: 'Eugene Summer Solstice', dates: 'June 27–28, 2026' },
+    { name: 'Deseret Invitational', dates: 'July 11–12, 2026' },
+    { name: 'Ski Town Classic', dates: 'August 15–16, 2026' },
+    { name: 'Big Sky Sectionals', dates: 'September 12–13, 2026' },
+    { name: 'Northwest Regionals', dates: 'September 26–27, 2026' },
+  ],
+} as const;
+
+export const sevenDevils = {
+  name: 'Seven Devils',
+  tagline: "Boise's first and only women's club Ultimate team",
+  intro:
+    "Seven Devils is Boise's first and only women's club Ultimate team! We are proud to represent our area and are committed to building a team founded in inclusion, hype, positive player development and empowerment, and of course a deep love for the sport of Ultimate. Plus we have sick jerseys.",
+  joinText:
+    'If interested in joining in on a practice and/or taking part in the team, please reach out to us via email.',
+  links: {
+    store: 'https://teams.breakmark.com/group/collaborations/showcase/sevendevils',
+    instagram: 'https://www.instagram.com/7devilsultimate/',
+    facebook: 'https://www.facebook.com/sevendevilsultimate/',
+  },
+  stats: [
+    { value: '9–11', label: '2026 USAU Record' },
+    { value: '#52', label: '2026 National Rank (Women’s Club)' },
+    { value: '2nd', label: 'Solstice & Sectionals finishes' },
+    { value: 'NW', label: 'Northwest Regionals qualifier' },
+  ],
+} as const;
+
 /** Headline numbers from the 2025 season. */
 export const sawtoothStats = [
   { value: '8-8', label: 'Season record' },
