@@ -135,6 +135,14 @@ export const contact = {
   admin: { label: 'Media & operations', email: 'admin@tvultimate.org' },
   youth: { label: 'Youth programs', email: 'youth@tvultimate.org' },
   battle: { label: 'Battle of Idaho', email: 'battleofidaho@tvultimate.org' },
+  sevenDevils: {
+    slug: 'sevenDevils',
+    name: 'Seven Devils Team Fund',
+    blurb:
+      "Support Boise's women's club ultimate team as they compete across the Northwest Region. Contributions help offset tournament bids, regional travel, and inclusive player development.",
+    href: 'https://www.zeffy.com/en-US/donation-form/support-womens-ultimate-frisbee',
+    page: '/partner-clubs/seven-devils/#donate',
+  },
   sawtooth: { label: 'Sawtooth Ultimate', email: 'captains@sawtoothultimate.com' },
   sevenDevils: { label: 'Seven Devils', email: 'sevendevilsultimate@gmail.com' },
 } as const;
@@ -231,6 +239,14 @@ export const funds = {
     href: 'https://www.zeffy.com/en-US/donation-form/youth-donation',
     page: '/donations-and-dues/youth-donations/',
   },
+  sevenDevils: {
+    slug: 'sevenDevils',
+    name: 'Seven Devils Team Fund',
+    blurb:
+      "Support Boise's women's club ultimate team as they compete across the Northwest Region. Contributions help offset tournament bids, regional travel, and inclusive player development.",
+    href: 'https://www.zeffy.com/en-US/donation-form/support-womens-ultimate-frisbee',
+    page: '/partner-clubs/seven-devils/#donate',
+  },
   sawtooth: {
     slug: 'sawtooth',
     name: 'Sawtooth Ultimate Team Fund',
@@ -259,7 +275,7 @@ export const funds = {
 export type Fund = (typeof funds)[keyof typeof funds];
 
 /** Presentation order for fund cards. */
-export const fundOrder = ['general', 'youth', 'sawtooth', 'sponsorship', 'dues'] as const;
+export const fundOrder = ['general', 'youth', 'sevenDevils', 'sawtooth', 'sponsorship', 'dues'] as const;
 
 /**
  * The Zeffy form slug for a fund, extracted from its canonical donation URL.

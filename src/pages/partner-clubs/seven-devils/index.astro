@@ -13,8 +13,9 @@ import Button from '../../../components/ui/Button.astro';
 import Eyebrow from '../../../components/ui/Eyebrow.astro';
 import Stat from '../../../components/ui/Stat.astro';
 import DonorSpotlight from '../../../components/sections/DonorSpotlight.astro';
+import DonationEmbed from '../../../components/react/DonationEmbed';
 import { sevenDevils } from '../../../data/clubs';
-import { contact, images } from '../../../data/org';
+import { contact, funds, images, zeffySlug } from '../../../data/org';
 
 const gallery = [
   {
@@ -81,7 +82,10 @@ const gallery = [
           <h1 class="sd-hero__title">{sevenDevils.name}</h1>
           <p class="lede sd-hero__lede">{sevenDevils.tagline}</p>
           <div class="sd-hero__actions">
-            <Button href={`mailto:${contact.sevenDevils.email}`} variant="solid" size="lg">
+            <Button href="#donate" variant="solid" size="lg">
+              Support Seven Devils
+            </Button>
+            <Button href={`mailto:${contact.sevenDevils.email}`} variant="quiet" size="lg">
               Email Seven Devils
             </Button>
             <Button href={sevenDevils.links.store} variant="quiet" size="lg" external>
@@ -164,6 +168,24 @@ const gallery = [
               </figure>
             ))
           }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Support / Zeffy Donation Embed -->
+    <Section id="donate" tone="raised">
+      <Container>
+        <SectionHeader
+          eyebrow="Support Women's Ultimate"
+          title="Donate to Seven Devils"
+          lede={funds.sevenDevils.blurb}
+        />
+        <div class="sd-donate">
+          <DonationEmbed
+            client:visible
+            slug={zeffySlug(funds.sevenDevils.href)}
+            title="Seven Devils donation form powered by Zeffy"
+          />
         </div>
       </Container>
     </Section>
@@ -406,6 +428,10 @@ const gallery = [
     font-size: var(--text-xs);
     font-weight: 650;
     color: var(--text-warm);
+  }
+
+  .sd-donate {
+    margin-block-start: var(--space-5);
   }
 
   @media (min-width: 48rem) {

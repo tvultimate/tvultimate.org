@@ -101,6 +101,27 @@ const agreementContents = [
         <div class="partner">
           <figure class="partner__media">
             <img
+              src={images.sevenDevilsRegionals}
+              alt="Seven Devils women's club ultimate team posing together on the field at Northwest Regionals."
+              width="881"
+              height="501"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div class="partner__body">
+            <h3 class="partner__subtitle">{sevenDevils.name}</h3>
+            <p class="partner__text">{sevenDevils.intro}</p>
+            <Button href="/partner-clubs/seven-devils/">
+              Learn About Seven Devils
+            </Button>
+          </div>
+        </div>
+
+        <div class="partner">
+          <figure class="partner__media">
+            <img
               src={images.rosterBoise}
               alt="The Sawtooth roster on a park field with the foothills behind them."
               width="1750"
@@ -119,27 +140,6 @@ const agreementContents = [
             </p>
             <Button href="/partner-clubs/sawtooth-ultimate/">
               Learn About Sawtooth
-            </Button>
-          </div>
-        </div>
-
-        <div class="partner">
-          <figure class="partner__media">
-            <img
-              src={images.sevenDevilsRegionals}
-              alt="Seven Devils women's club ultimate team posing together on the field at Northwest Regionals."
-              width="881"
-              height="501"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
-          <div class="partner__body">
-            <h3 class="partner__subtitle">{sevenDevils.name}</h3>
-            <p class="partner__text">{sevenDevils.intro}</p>
-            <Button href="/partner-clubs/seven-devils/">
-              Learn About Seven Devils
             </Button>
           </div>
         </div>

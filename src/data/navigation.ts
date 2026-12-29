@@ -40,14 +40,14 @@ export const navSections: NavSection[] = [
     summary: 'Club teams under our 501(c)(3) umbrella.',
     children: [
       {
-        href: '/partner-clubs/sawtooth-ultimate/',
-        label: 'Sawtooth Ultimate',
-        summary: 'Our competitive Open club team.',
-      },
-      {
         href: '/partner-clubs/seven-devils/',
         label: 'Seven Devils',
         summary: "Boise's women's club Ultimate team.",
+      },
+      {
+        href: '/partner-clubs/sawtooth-ultimate/',
+        label: 'Sawtooth Ultimate',
+        summary: 'Our competitive Open club team.',
       },
     ],
   },
