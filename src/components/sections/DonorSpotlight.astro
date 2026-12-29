@@ -10,22 +10,38 @@ import { images, links } from '../../data/org';
 
 interface Props {
   context?: string;
+  /**
+   * `card` renders the full Seven Devils Donor Spotlight graphic.
+   * `portrait` renders just Andrew's portrait + name on the right, with his
+   * phone number and website link in the text column on the left.
+   */
+  variant?: 'card' | 'portrait';
 }
 
 const {
   context = 'Andrew Stevenson and Stevenson Real Estate are major supporters of Treasure Valley Ultimate, helping make regional travel and competitive club ultimate possible in Boise.',
+  variant = 'card',
 } = Astro.props;
 ---
 
-<aside class="donor-spot">
+<aside class:list={['donor-spot', `donor-spot--${variant}`]}>
   <div class="donor-spot__body">
     <Eyebrow>Donor Spotlight</Eyebrow>
     <h2 class="donor-spot__title">Thank you, Andrew Stevenson</h2>
     <p class="donor-spot__text">{context}</p>
     <p class="donor-spot__meta">
       Looking for a realtor in the Treasure Valley? Reach Andrew at{' '}
-      <a class="donor-spot__link" href="tel:2084403259">208-440-3259</a> or visit
-      Stevenson Real Estate.
+      <a class="donor-spot__link" href="tel:2084403259">208-440-3259</a> or
+      online at{' '}
+      <a
+        class="donor-spot__link"
+        href={links.stevensonRealEstate}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        stevensonrealestateboise.com
+      </a>
+      .
     </p>
     <div class="donor-spot__actions">
       <Button href={links.stevensonRealEstate} variant="outline" size="md" external>
@@ -34,16 +50,36 @@ const {
     </div>
   </div>
 
-  <figure class="donor-spot__media">
-    <img
-      src={images.donorAndrewStevenson}
-      alt="Donor Spotlight thanking Andrew Stevenson of Stevenson Real Estate for supporting Boise ultimate."
-      width="692"
-      height="874"
-      loading="lazy"
-      decoding="async"
-    />
-  </figure>
+  {
+    variant === 'portrait' ? (
+      <figure class="donor-spot__portrait">
+        <img
+          class="donor-spot__avatar"
+          src={images.donorAndrewPortrait}
+          alt="Portrait of Andrew Stevenson of Stevenson Real Estate."
+          width="310"
+          height="310"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="donor-spot__caption">
+          <span class="donor-spot__name">Andrew Stevenson</span>
+          <span class="donor-spot__company">Stevenson Real Estate</span>
+        </figcaption>
+      </figure>
+    ) : (
+      <figure class="donor-spot__media">
+        <img
+          src={images.donorAndrewStevenson}
+          alt="Donor Spotlight thanking Andrew Stevenson of Stevenson Real Estate for supporting Boise ultimate."
+          width="692"
+          height="874"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    )
+  }
 </aside>
 
 <style>
@@ -82,6 +118,7 @@ const {
     padding-block: var(--space-1);
     font-weight: 650;
     color: var(--text-accent);
+    overflow-wrap: anywhere;
   }
 
   .donor-spot__actions {
@@ -100,6 +137,41 @@ const {
     display: block;
     inline-size: 100%;
     block-size: auto;
+  }
+
+  .donor-spot__portrait {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    text-align: center;
+    margin: 0;
+  }
+
+  .donor-spot__avatar {
+    display: block;
+    inline-size: 11rem;
+    block-size: 11rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: var(--border-width-thick) solid var(--line-accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .donor-spot__caption {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .donor-spot__name {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .donor-spot__company {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
   }
 
   @media (min-width: 48rem) {

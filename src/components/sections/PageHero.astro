@@ -37,6 +37,8 @@ const { eyebrow, title, lede, variant = 'compact', class: className } = Astro.pr
     <slot />
   </Container>
 
+  <slot name="bottom" />
+
   {
     variant === 'feature' && (
       <div class="pagehero__field" aria-hidden="true">

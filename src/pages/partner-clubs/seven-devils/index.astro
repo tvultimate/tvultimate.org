@@ -1,6 +1,7 @@
 ---
 /**
  * Seven Devils — hidden partner club preview page (noindex, not in nav).
+ * Styled in Seven Devils' own purple (primary) and pink (secondary) palette.
  */
 
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -17,25 +18,12 @@ import { contact, images } from '../../../data/org';
 
 const gallery = [
   {
-    src: images.sevenDevilsRegionals,
-    width: 881,
-    height: 501,
-    caption: 'Northwest Regionals',
-    alt: 'Seven Devils women’s club ultimate team posing together on the field at Northwest Regionals.',
-  },
-  {
-    src: images.sevenDevilsSectionals,
-    width: 700,
-    height: 873,
-    caption: 'Sectionals — 2nd Place',
-    alt: 'Seven Devils action and team photo collage from Sectionals where they finished 2nd place.',
-  },
-  {
-    src: images.sevenDevilsSkitown,
-    width: 634,
-    height: 876,
-    caption: 'Ski Town 2026',
-    alt: 'Seven Devils team photos in dark and light jerseys at Ski Town 2026.',
+    src: images.sevenDevilsRoster,
+    width: 692,
+    height: 874,
+    caption: '2026 Roster',
+    alt: 'Illustrated Seven Devils 2026 roster graphic listing Coach Thayne Casper, captains, leadership, and practice players.',
+    wide: false,
   },
   {
     src: images.sevenDevilsSolstice,
@@ -43,13 +31,31 @@ const gallery = [
     height: 894,
     caption: 'Solstice 2026 — 2nd Place',
     alt: 'Seven Devils team photos at Solstice 2026 where they finished 2nd place.',
+    wide: false,
   },
   {
-    src: images.sevenDevilsRoster,
-    width: 692,
-    height: 874,
-    caption: '2026 Roster',
-    alt: 'Illustrated Seven Devils 2026 roster graphic listing Coach Thayne Casper, captains, leadership, and practice players.',
+    src: images.sevenDevilsSkitown,
+    width: 634,
+    height: 876,
+    caption: 'Ski Town 2026',
+    alt: 'Seven Devils team photos in dark and light jerseys at Ski Town 2026.',
+    wide: false,
+  },
+  {
+    src: images.sevenDevilsSectionals,
+    width: 700,
+    height: 873,
+    caption: 'Sectionals — 2nd Place',
+    alt: 'Seven Devils action and team photo collage from Sectionals where they finished 2nd place.',
+    wide: false,
+  },
+  {
+    src: images.sevenDevilsRegionals,
+    width: 881,
+    height: 501,
+    caption: 'Northwest Regionals',
+    alt: 'Seven Devils women’s club ultimate team posing together on the field at Northwest Regionals.',
+    wide: true,
   },
 ] as const;
 ---
@@ -59,113 +65,246 @@ const gallery = [
   description={sevenDevils.intro}
   noindex={true}
 >
-  <PageHero
-    eyebrow="Partner club · Women's Division"
-    title={sevenDevils.name}
-    lede={sevenDevils.tagline}
-  >
-    <div class="sd-hero__actions">
-      <Button href={`mailto:${contact.sevenDevils.email}`} variant="solid" size="lg">
-        Email Seven Devils
-      </Button>
-      <Button href={sevenDevils.links.store} variant="quiet" size="lg" external>
-        Team Store
-      </Button>
-      <Button href={sevenDevils.links.instagram} variant="quiet" size="lg" external>
-        Instagram
-      </Button>
-      <Button href={sevenDevils.links.facebook} variant="quiet" size="lg" external>
-        Facebook
-      </Button>
-    </div>
-  </PageHero>
-
-  <!-- About -->
-  <Section tone="page">
-    <Container>
-      <div class="sd-about">
-        <div class="sd-about__prose">
-          <h2 class="sd-about__title">About the team</h2>
-          <p>{sevenDevils.intro}</p>
+  <div class="sd-theme">
+    <PageHero class="sd-hero-banner">
+      <div class="sd-hero">
+        <div class="sd-hero__logo-plate">
+          <img
+            src={images.logoSevenDevils}
+            alt="Seven Devils Boise Ultimate mountain goat logo"
+            width="150"
+            height="150"
+            decoding="async"
+          />
         </div>
-
-        <div class="sd-about__contact">
-          <Eyebrow>Get in Touch</Eyebrow>
-          <p class="sd-about__contact-text">{sevenDevils.joinText}</p>
-          <a class="sd-about__email" href={`mailto:${contact.sevenDevils.email}`}>
-            {contact.sevenDevils.email}
-          </a>
-          <div class="sd-about__links">
-            <Button href={sevenDevils.links.store} variant="outline" size="md" external>
+        <div class="sd-hero__text">
+          <Eyebrow>Partner club · Women's Division</Eyebrow>
+          <h1 class="sd-hero__title">{sevenDevils.name}</h1>
+          <p class="lede sd-hero__lede">{sevenDevils.tagline}</p>
+          <div class="sd-hero__actions">
+            <Button href={`mailto:${contact.sevenDevils.email}`} variant="solid" size="lg">
+              Email Seven Devils
+            </Button>
+            <Button href={sevenDevils.links.store} variant="quiet" size="lg" external>
               Team Store
             </Button>
-            <Button href={sevenDevils.links.instagram} variant="quiet" size="md" external>
+            <Button href={sevenDevils.links.instagram} variant="quiet" size="lg" external>
               Instagram
             </Button>
-            <Button href={sevenDevils.links.facebook} variant="quiet" size="md" external>
+            <Button href={sevenDevils.links.facebook} variant="quiet" size="lg" external>
               Facebook
             </Button>
           </div>
         </div>
       </div>
+    </PageHero>
 
-      <ul class="sd-stats">
-        {
-          sevenDevils.stats.map((stat) => (
-            <li class="sd-stats__item">
-              <Stat value={stat.value} label={stat.label} />
-            </li>
-          ))
-        }
-      </ul>
-    </Container>
-  </Section>
+    <!-- About -->
+    <Section tone="page">
+      <Container>
+        <div class="sd-about">
+          <div class="sd-about__prose">
+            <h2 class="sd-about__title">About the team</h2>
+            <p>{sevenDevils.intro}</p>
+          </div>
 
-  <!-- 2026 Gallery -->
-  <Section tone="sunken">
-    <Container>
-      <SectionHeader
-        eyebrow="2026 Season"
-        title="On the field"
-        lede="Highlights from Solstice, Ski Town, Sectionals, and Northwest Regionals."
-      />
+          <div class="sd-about__contact">
+            <Eyebrow>Get in Touch</Eyebrow>
+            <p class="sd-about__contact-text">{sevenDevils.joinText}</p>
+            <a class="sd-about__email" href={`mailto:${contact.sevenDevils.email}`}>
+              {contact.sevenDevils.email}
+            </a>
+            <div class="sd-about__links">
+              <Button href={sevenDevils.links.store} variant="outline" size="md" external>
+                Team Store
+              </Button>
+              <Button href={sevenDevils.links.instagram} variant="quiet" size="md" external>
+                Instagram
+              </Button>
+              <Button href={sevenDevils.links.facebook} variant="quiet" size="md" external>
+                Facebook
+              </Button>
+            </div>
+          </div>
+        </div>
 
-      <div class="sd-gallery">
-        {
-          gallery.map((photo) => (
-            <figure class="sd-photo">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="sd-photo__caption">{photo.caption}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </Container>
-  </Section>
+        <ul class="sd-stats">
+          {
+            sevenDevils.stats.map((stat) => (
+              <li class="sd-stats__item">
+                <Stat value={stat.value} label={stat.label} />
+              </li>
+            ))
+          }
+        </ul>
+      </Container>
+    </Section>
 
-  <!-- Donor spotlight -->
-  <Section tone="page">
-    <Container>
-      <DonorSpotlight
-        context="Seven Devils wants to give a huge shoutout to Andrew Stevenson, one of our largest donors this year! His generosity helped make our trip to Regionals possible, and we're so grateful for his support of women's ultimate."
-      />
-    </Container>
-  </Section>
+    <!-- 2026 Gallery -->
+    <Section tone="sunken">
+      <Container>
+        <SectionHeader
+          eyebrow="2026 Season"
+          title="On the field"
+          lede="Our 2026 roster and highlights from Solstice, Ski Town, Sectionals, and Northwest Regionals."
+        />
+
+        <div class="sd-gallery">
+          {
+            gallery.map((photo) => (
+              <figure class:list={['sd-photo', photo.wide && 'sd-photo--wide']}>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="sd-photo__caption">{photo.caption}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Donor spotlight -->
+    <Section tone="page">
+      <Container>
+        <DonorSpotlight
+          context="Seven Devils wants to give a huge shoutout to Andrew Stevenson, one of our largest donors this year! His generosity helped make our trip to Regionals possible, and we're so grateful for his support of women's ultimate."
+        />
+      </Container>
+    </Section>
+  </div>
 </BaseLayout>
 
 <style>
+  /*
+   * Seven Devils team theme: purple primary + pink secondary, overriding the
+   * TVU pine/sunset semantic tokens strictly inside this page.
+   */
+  .sd-theme {
+    --surface-page: #faf7fd;
+    --surface-raised: #ffffff;
+    --surface-sunken: #f2eaf9;
+    --surface-inverse: #1e0b36;
+    --surface-inverse-soft: #2b114c;
+
+    --surface-accent: #5b21b6;
+    --surface-accent-hover: #4c1d95;
+    --surface-accent-soft: #f3e8ff;
+    --surface-accent-ink: #2e1065;
+
+    --surface-warm: #fce7f3;
+    --surface-warm-ink: #9d174d;
+
+    --text-primary: #1f1235;
+    --text-secondary: #4a3a66;
+    --text-tertiary: #634f82;
+    --text-accent: #6d28d9;
+    --text-warm: #be185d;
+    --text-link: #6d28d9;
+
+    --line-subtle: color-mix(in oklab, #7c3aed 20%, transparent);
+    --line-default: color-mix(in oklab, #7c3aed 38%, transparent);
+    --line-accent: color-mix(in oklab, #db2777 45%, transparent);
+
+    --btn-solid-bg: #5b21b6;
+    --btn-solid-bg-hover: #4c1d95;
+    --btn-solid-ink: #ffffff;
+
+    --btn-outline-ink: #5b21b6;
+    --btn-outline-ink-hover: #2e1065;
+    --btn-outline-line: color-mix(in oklab, #7c3aed 45%, transparent);
+    --btn-outline-line-hover: #be185d;
+    --btn-outline-bg-hover: #f3e8ff;
+
+    --btn-quiet-ink: #6d28d9;
+    --btn-quiet-ink-hover: #be185d;
+    --btn-quiet-line: color-mix(in oklab, #6d28d9 40%, transparent);
+    --btn-quiet-bg-hover: #f3e8ff;
+
+    --focus-ring-color: #db2777;
+  }
+
+  /* Restate dark-ground purple + pink tokens inside the hero banner. */
+  .sd-theme :global(.on-inverse) {
+    --surface-page: #1e0b36;
+    --surface-raised: #2b114c;
+    --surface-sunken: #150726;
+    --text-primary: #faf5ff;
+    --text-secondary: #e9d5ff;
+    --text-tertiary: #d8b4fe;
+    --text-accent: #f9a8d4;
+    --text-warm: #f9a8d4;
+    --text-link: #f9a8d4;
+    --line-subtle: color-mix(in oklab, #f472b6 30%, transparent);
+
+    --btn-solid-bg: #f472b6;
+    --btn-solid-bg-hover: #f9a8d4;
+    --btn-solid-ink: #1e0b36;
+
+    --btn-outline-ink: #faf5ff;
+    --btn-outline-ink-hover: #f9a8d4;
+    --btn-outline-line: color-mix(in oklab, #f472b6 55%, transparent);
+    --btn-outline-line-hover: #f9a8d4;
+
+    --btn-quiet-ink: #f3e8ff;
+    --btn-quiet-ink-hover: #f9a8d4;
+    --btn-quiet-line: color-mix(in oklab, #f472b6 45%, transparent);
+    --btn-quiet-bg-hover: color-mix(in oklab, #f472b6 16%, transparent);
+  }
+
+  .sd-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .sd-hero__logo-plate {
+    flex: none;
+    inline-size: 6.5rem;
+    block-size: 6.5rem;
+    padding: var(--space-2);
+    background: #ffffff;
+    border-radius: 50%;
+    border: var(--border-width-thick) solid #f472b6;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    place-items: center;
+  }
+
+  .sd-hero__logo-plate img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .sd-hero__text {
+    display: grid;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .sd-hero__title {
+    font-size: var(--text-3xl);
+    color: #faf5ff;
+  }
+
+  .sd-hero__lede {
+    color: #e9d5ff;
+  }
+
   .sd-hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-block-start: var(--space-4);
+    margin-block-start: var(--space-3);
   }
 
   .sd-about {
@@ -242,6 +381,7 @@ const gallery = [
   .sd-gallery {
     display: grid;
     gap: var(--space-5);
+    align-items: start;
     margin-block-start: var(--space-5);
   }
 
@@ -266,10 +406,25 @@ const gallery = [
   .sd-photo__caption {
     font-size: var(--text-xs);
     font-weight: 650;
-    color: var(--text-secondary);
+    color: var(--text-warm);
   }
 
   @media (min-width: 48rem) {
+    .sd-hero {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .sd-hero__logo-plate {
+      inline-size: 8rem;
+      block-size: 8rem;
+    }
+
+    .sd-hero__title {
+      font-size: var(--text-4xl);
+    }
+
     .sd-about {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: var(--space-7);
@@ -282,6 +437,10 @@ const gallery = [
 
     .sd-gallery {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sd-photo--wide {
+      grid-column: 1 / -1;
     }
   }
 </style>

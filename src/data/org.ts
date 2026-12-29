@@ -115,13 +115,15 @@ export const images = {
   /** A youth player taking instruction from teammates. Clinic context. */
   youthCoaching: '/img/youth-coaching.jpg',
 
-  /** Seven Devils 2026 club photos and Donor Spotlight. */
+  /** Seven Devils 2026 club photos, logo, and Donor Spotlight. */
+  logoSevenDevils: '/img/logo-seven-devils.png',
   sevenDevilsRegionals: '/img/seven-devils-regionals-2026.jpg',
   sevenDevilsRoster: '/img/seven-devils-roster-2026.jpg',
   sevenDevilsSectionals: '/img/seven-devils-sectionals-2026.jpg',
   sevenDevilsSkitown: '/img/seven-devils-skitown-2026.jpg',
   sevenDevilsSolstice: '/img/seven-devils-solstice-2026.jpg',
   donorAndrewStevenson: '/img/donor-spotlight-andrew-stevenson.jpg',
+  donorAndrewPortrait: '/img/donor-andrew-stevenson-portrait.jpg',
 } as const;
 
 export const contact = {
