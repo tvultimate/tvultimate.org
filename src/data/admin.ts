@@ -57,6 +57,11 @@ const pageGroup: AdminGroup = {
       })),
     ]),
     {
+      label: 'BSU Halftime Showcase (hidden)',
+      href: '/bsu/',
+      note: 'QR code landing page for BSU game · hidden from nav & sitemap · noindex',
+    },
+    {
       label: 'Sawtooth Ultimate · 2025 Season Review',
       href: '/partner-clubs/sawtooth-ultimate/2025/',
     },

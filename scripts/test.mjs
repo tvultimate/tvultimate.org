@@ -43,6 +43,8 @@ const ROUTES = [
   '/battle-of-idaho/battle-of-idaho-sponsorship/',
   '/battle-of-idaho/player-packet/',
   '/big-sky-brawl/',
+  '/play/',
+  '/bsu/',
   // Google Ads landing pages. Unlinked from the navigation, audited like any
   // other route.
   '/battle-of-idaho/free-agent/',

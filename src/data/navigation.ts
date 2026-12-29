@@ -30,6 +30,11 @@ export interface NavSection extends NavLink {
  */
 export const navSections: NavSection[] = [
   {
+    href: '/play/',
+    label: 'Play Ultimate',
+    summary: 'City league, pickup, youth, college, and club teams in Boise.',
+  },
+  {
     href: '/partner-clubs/',
     label: 'Partner Clubs',
     summary: 'Club teams under our 501(c)(3) umbrella.',

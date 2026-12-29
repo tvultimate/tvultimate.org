@@ -47,6 +47,10 @@ export default defineConfig({
             Hidden partner club draft page, excluded until added to navigation.
           */
           'https://tvultimate.org/partner-clubs/seven-devils/',
+          /*
+            BSU halftime showcase QR landing page, unlisted and noindex.
+          */
+          'https://tvultimate.org/bsu/',
         ].includes(page),
     }),
   ],

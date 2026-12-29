@@ -124,6 +124,7 @@ export const images = {
   sevenDevilsSolstice: '/img/seven-devils-solstice-2026.jpg',
   donorAndrewStevenson: '/img/donor-spotlight-andrew-stevenson.jpg',
   donorAndrewPortrait: '/img/donor-andrew-stevenson-portrait.jpg',
+  mamuZaldi: '/img/mamu-zaldi-sky.jpg',
 } as const;
 
 export const contact = {

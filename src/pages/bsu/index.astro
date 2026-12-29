@@ -1,0 +1,369 @@
+---
+/**
+ * `/bsu/` — Hidden QR-code landing page for the BSU Women's Basketball
+ * halftime mini-ultimate showcase (noindex, out of nav & sitemap).
+ */
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { playHero, mamuZaldi, communityOpportunities } from '../../data/play';
+import { contact } from '../../data/org';
+---
+
+<BaseLayout
+  title="Play Ultimate at Boise State — Mamu Zaldi & Treasure Valley Ultimate"
+  description="Get involved with Boise State's Mamu Zaldi ultimate club or join Treasure Valley city leagues, pickup, youth, and club ultimate."
+  noindex={true}
+>
+  <PageHero
+    eyebrow={playHero.eyebrow}
+    title={playHero.title}
+    lede={playHero.lede}
+  >
+    <div class="play-hero__actions">
+      <Button href={mamuZaldi.discordHref} variant="solid" size="lg" external>
+        Join Mamu Zaldi Discord
+      </Button>
+      <Button href="#not-a-bsu-student" variant="quiet" size="lg">
+        Not a BSU student? See local leagues
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Primary Spotlight: Boise State Mamu Zaldi -->
+  <Section id="mamu-zaldi" tone="page">
+    <Container>
+      <div class="mamu">
+        <div class="mamu__body">
+          <Eyebrow>{mamuZaldi.eyebrow}</Eyebrow>
+          <h2 class="mamu__title">{mamuZaldi.name}</h2>
+          <p class="mamu__lede">{mamuZaldi.lede}</p>
+
+          <dl class="mamu__details">
+            <div class="mamu__detail">
+              <dt>
+                <span class="mamu__icon" aria-hidden="true">
+                  <Icon name="calendar" />
+                </span>
+                Practice Schedule
+              </dt>
+              <dd>{mamuZaldi.schedule}</dd>
+            </div>
+            <div class="mamu__detail">
+              <dt>
+                <span class="mamu__icon" aria-hidden="true">
+                  <Icon name="pin" />
+                </span>
+                Location
+              </dt>
+              <dd>{mamuZaldi.location}</dd>
+            </div>
+          </dl>
+
+          <div class="mamu__actions">
+            <Button href={mamuZaldi.discordHref} variant="solid" size="lg" external>
+              Join Mamu Zaldi Discord
+            </Button>
+            <Button href={mamuZaldi.infoHref} variant="outline" size="lg" external>
+              Boise State Club Info
+            </Button>
+          </div>
+        </div>
+
+        <figure class="mamu__media">
+          <img
+            src={mamuZaldi.image.src}
+            alt={mamuZaldi.image.alt}
+            width={mamuZaldi.image.width}
+            height={mamuZaldi.image.height}
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Not a BSU student? -->
+  <Section id="not-a-bsu-student" tone="sunken">
+    <Container>
+      <SectionHeader
+        eyebrow="Not a BSU student?"
+        title="Lots of ways to play around Boise"
+        lede="From casual pickup and city leagues to youth teams and competitive club ultimate, the Treasure Valley community has an option for every age and experience level."
+      />
+
+      <div class="opp-grid">
+        {
+          communityOpportunities.map((item) => (
+            <Card as="article" class="opp-card">
+              {item.image && (
+                <figure class="opp-card__media">
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={item.image.width}
+                    height={item.image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
+              <div class="opp-card__body">
+                <p class="opp-card__eyebrow">{item.eyebrow}</p>
+                <h3 class="opp-card__title">{item.title}</h3>
+                <p class="opp-card__text">{item.body}</p>
+                <div class="opp-card__action">
+                  <Button
+                    href={item.href}
+                    variant="outline"
+                    size="md"
+                    external={item.external}
+                  >
+                    {item.cta}
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Closing help band -->
+  <Section tone="inverse">
+    <Container>
+      <div class="play-help">
+        <div>
+          <Eyebrow>Questions?</Eyebrow>
+          <h2 class="play-help__title">Not sure where to start?</h2>
+          <p class="play-help__text">
+            Hop into the Boise Ultimate pickup Discord or email us at{' '}
+            <a class="play-help__link" href={`mailto:${contact.general.email}`}>
+              {contact.general.email}
+            </a>{' '}
+            and we will help point you to the right field.
+          </p>
+        </div>
+
+        <div class="play-help__actions">
+          <Button
+            href="https://discord.gg/3fftzfpkUT"
+            variant="solid"
+            size="lg"
+            external
+          >
+            Join Pickup Discord
+          </Button>
+          <Button href={`mailto:${contact.general.email}`} variant="quiet" size="lg">
+            Email {contact.general.email}
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .play-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+
+  .mamu {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .mamu__body {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .mamu__title {
+    font-size: var(--text-3xl);
+  }
+
+  .mamu__lede {
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .mamu__details {
+    display: grid;
+    gap: var(--space-3);
+    inline-size: 100%;
+    max-inline-size: 32rem;
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .mamu__detail {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .mamu__detail dt {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-warm);
+  }
+
+  .mamu__detail dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mamu__icon {
+    display: inline-flex;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--text-warm);
+  }
+
+  .mamu__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-1);
+  }
+
+  .mamu__media {
+    margin: 0;
+    justify-self: center;
+    max-inline-size: 19rem;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: var(--border-width) solid var(--line-subtle);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mamu__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .opp-grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-start: var(--space-5);
+  }
+
+  .opp-card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    block-size: 100%;
+  }
+
+  .opp-card__media {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-sunken);
+  }
+
+  .opp-card__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .opp-card__body {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .opp-card__eyebrow {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-warm);
+  }
+
+  .opp-card__title {
+    font-size: var(--text-lg);
+  }
+
+  .opp-card__text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .opp-card__action {
+    margin-block-start: var(--space-2);
+  }
+
+  .play-help {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .play-help__title {
+    font-size: var(--text-2xl);
+    margin-block: var(--space-3) var(--space-3);
+  }
+
+  .play-help__text {
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-pine-100);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .play-help__link {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: 650;
+    color: var(--color-disc-300);
+  }
+
+  .play-help__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    .mamu {
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      gap: var(--space-8);
+    }
+
+    .opp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
