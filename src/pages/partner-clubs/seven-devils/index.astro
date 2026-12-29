@@ -12,6 +12,7 @@ import SectionHeader from '../../../components/ui/SectionHeader.astro';
 import Button from '../../../components/ui/Button.astro';
 import Eyebrow from '../../../components/ui/Eyebrow.astro';
 import Stat from '../../../components/ui/Stat.astro';
+import SocialIcon from '../../../components/ui/SocialIcon.astro';
 import DonorSpotlight from '../../../components/sections/DonorSpotlight.astro';
 import DonationEmbed from '../../../components/react/DonationEmbed';
 import { sevenDevils } from '../../../data/clubs';
@@ -85,18 +86,29 @@ const gallery = [
             <Button href="#donate" variant="solid" size="lg">
               Support Seven Devils
             </Button>
-            <Button href={`mailto:${contact.sevenDevils.email}`} variant="quiet" size="lg">
-              Email Seven Devils
-            </Button>
             <Button href={sevenDevils.links.store} variant="quiet" size="lg" external>
               Team Store
             </Button>
-            <Button href={sevenDevils.links.instagram} variant="quiet" size="lg" external>
-              Instagram
-            </Button>
-            <Button href={sevenDevils.links.facebook} variant="quiet" size="lg" external>
-              Facebook
-            </Button>
+            <div class="sd-socials">
+              <a
+                class="sd-social-btn sd-social-btn--inverse"
+                href={sevenDevils.links.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Seven Devils on Instagram"
+              >
+                <SocialIcon name="instagram" />
+              </a>
+              <a
+                class="sd-social-btn sd-social-btn--inverse"
+                href={sevenDevils.links.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Seven Devils on Facebook"
+              >
+                <SocialIcon name="facebook" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -121,12 +133,24 @@ const gallery = [
               <Button href={sevenDevils.links.store} variant="outline" size="md" external>
                 Team Store
               </Button>
-              <Button href={sevenDevils.links.instagram} variant="quiet" size="md" external>
-                Instagram
-              </Button>
-              <Button href={sevenDevils.links.facebook} variant="quiet" size="md" external>
-                Facebook
-              </Button>
+              <a
+                class="sd-social-btn"
+                href={sevenDevils.links.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Seven Devils on Instagram"
+              >
+                <SocialIcon name="instagram" />
+              </a>
+              <a
+                class="sd-social-btn"
+                href={sevenDevils.links.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Seven Devils on Facebook"
+              >
+                <SocialIcon name="facebook" />
+              </a>
             </div>
           </div>
         </div>
@@ -379,7 +403,49 @@ const gallery = [
   .sd-about__links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
+  }
+
+  .sd-socials {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .sd-social-btn {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    font-size: var(--text-md);
+    color: var(--text-accent);
+    background: var(--surface-accent-soft);
+    border: var(--border-width) solid var(--line-default);
+    border-radius: 50%;
+    text-decoration: none;
+    transition:
+      background-color var(--motion-fast) var(--ease-out-soft),
+      color var(--motion-fast) var(--ease-out-soft),
+      border-color var(--motion-fast) var(--ease-out-soft);
+  }
+
+  .sd-social-btn:hover {
+    color: #ffffff;
+    background: var(--surface-accent);
+    border-color: var(--surface-accent);
+  }
+
+  .sd-social-btn--inverse {
+    color: #faf5ff;
+    background: color-mix(in oklab, #f472b6 18%, transparent);
+    border-color: color-mix(in oklab, #f472b6 50%, transparent);
+  }
+
+  .sd-social-btn--inverse:hover {
+    color: #1e0b36;
+    background: #f472b6;
+    border-color: #f472b6;
   }
 
   .sd-stats {

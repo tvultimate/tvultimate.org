@@ -4,21 +4,22 @@
  * Styles live here rather than in the component because Astro's scoped styles
  * do not reach into a framework island.
  *
- * Theming note: Zeffy owns the interior of the iframe, so its accent colour is
- * set in the Zeffy dashboard, not here. What this file themes is everything
- * the site controls — the frame, its chrome, the container, and the states
- * around it — so the widget reads as part of the page rather than a bolt-on.
+ * Kept at a compact max-width and height so visitors can easily scroll past
+ * the iframe on desktop and mobile without getting trapped inside it.
  */
 
 .embed {
   display: grid;
   gap: var(--space-3);
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  margin-inline: auto;
 }
 
 .embed__placeholder {
   display: grid;
   place-items: center;
-  min-block-size: 28rem;
+  min-block-size: 20rem;
   padding: var(--space-5);
   font-size: var(--text-sm);
   color: var(--text-tertiary);
@@ -30,24 +31,16 @@
 
 .embed__frame {
   inline-size: 100%;
-  /*
-    A fixed minimum so the container does not jump when the form mounts.
-    Zeffy paginates internally, so a single tall height is correct here.
-  */
-  min-block-size: 44rem;
-  block-size: 100%;
+  block-size: 31rem;
+  min-block-size: 28rem;
+  max-block-size: 72vh;
   background: var(--surface-raised);
   border: var(--border-width) solid var(--line-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  /* The form is a framed document, not part of our page flow. */
   color-scheme: light;
 }
 
-/*
-  Once the frame reports ready, drop the placeholder chrome so the form does
-  not appear to sit inside a second box.
-*/
 .embed[data-ready] .embed__frame {
   border-color: var(--line-accent);
   box-shadow: var(--shadow-md);
@@ -79,10 +72,4 @@
 
 .embed__fallback-link a:hover {
   text-decoration-color: currentColor;
-}
-
-@media (min-width: 48rem) {
-  .embed__frame {
-    min-block-size: 48rem;
-  }
 }

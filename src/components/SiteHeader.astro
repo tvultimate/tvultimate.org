@@ -8,6 +8,7 @@
  */
 
 import Icon from './ui/Icon.astro';
+import SocialIcon from './ui/SocialIcon.astro';
 import { navSections } from '../data/navigation';
 import { org, images } from '../data/org';
 
@@ -130,13 +131,28 @@ const activeChildren = activeSection?.children ?? [];
       </ul>
 
       <div class="masthead__panel-foot">
-        <a class="masthead__social" href="https://discord.gg/bhBhYUZ82D">
-          Discord
+        <a
+          class="masthead__social"
+          href="https://discord.gg/bhBhYUZ82D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <SocialIcon name="discord" />
+          <span>Discord</span>
         </a>
-        <a class="masthead__social" href="https://www.youtube.com/@tv-ultimate">
-          YouTube
+        <a
+          class="masthead__social"
+          href="https://www.youtube.com/@tv-ultimate"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <SocialIcon name="youtube" />
+          <span>YouTube</span>
         </a>
-        <a class="masthead__social" href="mailto:help@tvultimate.org">Email</a>
+        <a class="masthead__social" href="mailto:help@tvultimate.org">
+          <Icon name="mail" />
+          <span>Email</span>
+        </a>
       </div>
     </div>
   </details>
@@ -616,6 +632,9 @@ const activeChildren = activeSection?.children ?? [];
   }
 
   .masthead__social {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
     font-size: var(--text-xs);
     font-weight: 650;

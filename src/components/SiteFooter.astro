@@ -6,6 +6,7 @@
 
 import Container from './ui/Container.astro';
 import Icon from './ui/Icon.astro';
+import SocialIcon from './ui/SocialIcon.astro';
 import { org, contact, links, images } from '../data/org';
 import { navSections } from '../data/navigation';
 import { policies, policyPath } from '../data/policies';
@@ -63,13 +64,25 @@ const year = new Date().getFullYear();
             </a>
           </li>
           <li>
-            <a href={links.discord} rel="noopener noreferrer" target="_blank">
-              Discord
+            <a
+              class="footer__social-link"
+              href={links.discord}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <SocialIcon name="discord" />
+              <span>Discord</span>
             </a>
           </li>
           <li>
-            <a href={links.youtube} rel="noopener noreferrer" target="_blank">
-              YouTube
+            <a
+              class="footer__social-link"
+              href={links.youtube}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <SocialIcon name="youtube" />
+              <span>YouTube</span>
             </a>
           </li>
         </ul>
@@ -212,6 +225,12 @@ const year = new Date().getFullYear();
     font-size: var(--text-sm);
     color: var(--color-pine-100);
     text-decoration: none;
+  }
+
+  .footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .footer__contact-list a:hover {
