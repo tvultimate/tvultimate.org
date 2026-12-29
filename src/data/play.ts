@@ -102,9 +102,9 @@ export const communityOpportunities: PlayOpportunity[] = [
   },
   {
     id: 'seven-devils',
-    eyebrow: "Women's Club · No Cuts",
+    eyebrow: "Women's Club · Boise Ultimate",
     title: 'Seven Devils',
-    body: "Boise's women's club ultimate team! Inclusive, hype, and focused on player development — Seven Devils does not cut people, making it a welcoming step into club ultimate.",
+    body: "Boise's first and only women's club ultimate team! Built on inclusion, hype, positive player development, and a deep love for the sport.",
     cta: 'Learn About Seven Devils',
     href: '/partner-clubs/seven-devils/',
     external: false,
