@@ -193,7 +193,7 @@ import { contact, links } from '../../data/org';
           </p>
           <div class="boi__contact-actions">
             <Button href={`mailto:${contact.battle.email}`} variant="solid" size="lg">
-              Email {contact.battle.email}
+              Email Battle of Idaho
             </Button>
             <Button href={links.discord} variant="quiet" size="lg" external>
               Join Discord
@@ -394,6 +394,10 @@ import { contact, links } from '../../data/org';
   .boi__contact {
     display: grid;
     gap: var(--space-6);
+  }
+
+  .boi__contact > * {
+    min-inline-size: 0;
   }
 
   .boi__contact-title {

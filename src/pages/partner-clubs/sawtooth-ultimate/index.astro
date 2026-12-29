@@ -366,7 +366,9 @@ import { contact, links, funds } from '../../../data/org';
     .season-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
 
+  @media (min-width: 64rem) {
     .support {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--space-6);
