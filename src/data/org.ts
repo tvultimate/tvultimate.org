@@ -125,6 +125,9 @@ export const images = {
   donorAndrewStevenson: '/img/donor-spotlight-andrew-stevenson.jpg',
   donorAndrewPortrait: '/img/donor-andrew-stevenson-portrait.jpg',
   mamuZaldi: '/img/mamu-zaldi-sky.jpg',
+  pickupAction: '/img/boise-pickup-action.jpg',
+  bigSkyBrawlAction: '/img/big-sky-brawl-action.jpg',
+  battleOfIdahoAction: '/img/battle-of-idaho-action.jpg',
 } as const;
 
 export const contact = {

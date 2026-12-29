@@ -66,11 +66,6 @@ const pageGroup: AdminGroup = {
       href: '/partner-clubs/sawtooth-ultimate/2025/',
     },
     {
-      label: 'Seven Devils (hidden draft)',
-      href: '/partner-clubs/seven-devils/',
-      note: 'Hidden from nav & sitemap · noindex',
-    },
-    {
       label: '2026 Battle of Idaho (archived)',
       href: '/battle-of-idaho-2026/',
       note: 'Out of navigation · kept live and crawlable for existing links',

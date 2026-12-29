@@ -1,7 +1,6 @@
 /**
- * `/play/` — QR-code "Get Involved" landing page for the BSU Women's Basketball
- * halftime mini-ultimate showcase. Spotlights Boise State's Mamu Zaldi first,
- * followed by all Treasure Valley community, youth, and club opportunities.
+ * Shared data for `/play/` (public directory) and `/bsu/` (hidden BSU halftime
+ * showcase QR landing page).
  */
 
 import { images } from './org';
@@ -50,6 +49,7 @@ export interface PlayOpportunity {
     width: number;
     height: number;
     alt: string;
+    position?: string;
   };
 }
 
@@ -77,20 +77,27 @@ export const communityOpportunities: PlayOpportunity[] = [
     cta: 'Join the Pickup Discord',
     href: 'https://discord.gg/3fftzfpkUT',
     external: true,
+    image: {
+      src: images.pickupAction,
+      width: 1600,
+      height: 1066,
+      alt: 'Players leaping for a high catch during a sunny Boise local pickup ultimate game.',
+      position: 'center 25%',
+    },
   },
   {
-    id: 'youth',
-    eyebrow: 'High School & Youth · Anyone Welcome',
-    title: 'High School & Youth Ultimate',
-    body: 'Find youth leagues, clinics, and high school teams across the valley. There are homeschool teams and opportunities for students whose schools do not have a team yet, so anyone is welcome.',
-    cta: 'View Youth Ultimate Info',
+    id: 'high-school',
+    eyebrow: 'High School · Anyone Welcome',
+    title: 'High School Ultimate',
+    body: 'Find high school teams and leagues across the valley. There are homeschool teams and opportunities for students whose schools do not have a team yet, so anyone is welcome.',
+    cta: 'View High School Ultimate Info',
     href: 'https://boiseultimatescene.com/youth-ultimate',
     external: true,
     image: {
       src: images.youthCoaching,
       width: 1280,
       height: 719,
-      alt: 'High school and youth ultimate players learning on the field with a coach.',
+      alt: 'High school ultimate players learning on the field with a coach.',
     },
   },
   {
@@ -99,8 +106,8 @@ export const communityOpportunities: PlayOpportunity[] = [
     title: 'Seven Devils',
     body: "Boise's women's club ultimate team! Inclusive, hype, and focused on player development — Seven Devils does not cut people, making it a welcoming step into club ultimate.",
     cta: 'Learn About Seven Devils',
-    href: 'https://boiseultimatescene.com/seven-devils',
-    external: true,
+    href: '/partner-clubs/seven-devils/',
+    external: false,
     image: {
       src: images.sevenDevilsRegionals,
       width: 881,
@@ -121,6 +128,41 @@ export const communityOpportunities: PlayOpportunity[] = [
       width: 1750,
       height: 1318,
       alt: 'Sawtooth Ultimate roster posing together on a Boise field with the foothills behind them.',
+    },
+  },
+];
+
+export const localTournaments: PlayOpportunity[] = [
+  {
+    id: 'big-sky-brawl',
+    eyebrow: 'Spring College Club · April 3–5 (Planned)',
+    title: 'Big Sky Brawl',
+    body: "An affordable, accessible early-season college club tournament in Meridian bringing together Open and Women's teams from across the NW and SW regions.",
+    cta: 'Big Sky Brawl Details',
+    href: '/big-sky-brawl/',
+    external: false,
+    image: {
+      src: images.bigSkyBrawlAction,
+      width: 1600,
+      height: 1337,
+      alt: 'Two women’s college players making a low layout play on a disc at Big Sky Brawl.',
+      position: 'center 20%',
+    },
+  },
+  {
+    id: 'battle-of-idaho',
+    eyebrow: 'Annual Fall Tournament · 3 Divisions',
+    title: 'Battle of Idaho',
+    body: "Idaho's largest ultimate frisbee tournament at Heroes Park in Meridian — Youth Open, Adult Mixed, and Adult Open divisions welcoming teams and free agents of all levels.",
+    cta: 'Battle of Idaho Details',
+    href: '/battle-of-idaho/',
+    external: false,
+    image: {
+      src: images.battleOfIdahoAction,
+      width: 1600,
+      height: 1066,
+      alt: 'Players lunging for a disc on the grass during fall play at Battle of Idaho.',
+      position: 'left bottom',
     },
   },
 ];

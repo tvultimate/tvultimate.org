@@ -14,7 +14,7 @@ import SectionHeader from '../../components/ui/SectionHeader.astro';
 import Card from '../../components/ui/Card.astro';
 import FeatureTile from '../../components/ui/FeatureTile.astro';
 import Button from '../../components/ui/Button.astro';
-import { partnerClubs, sawtooth } from '../../data/clubs';
+import { partnerClubs, sawtooth, sevenDevils } from '../../data/clubs';
 import { contact, images } from '../../data/org';
 import { clubAffiliationAgreement, policyPath } from '../../data/policies';
 
@@ -92,33 +92,56 @@ const agreementContents = [
     lede={partnerClubs.intro}
   />
 
-  <!-- Current partner club -->
+  <!-- Current partner clubs -->
   <Section tone="page">
     <Container>
-      <SectionHeader title="Current partner club" />
+      <SectionHeader title="Current partner clubs" />
 
-      <div class="partner">
-        <figure class="partner__media">
-          <img
-            src={images.rosterBoise}
-            alt="The Sawtooth roster on a park field with the foothills behind them."
-            width="1750"
-            height="1318"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+      <div class="partner-list">
+        <div class="partner">
+          <figure class="partner__media">
+            <img
+              src={images.rosterBoise}
+              alt="The Sawtooth roster on a park field with the foothills behind them."
+              width="1750"
+              height="1318"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
 
-        <div class="partner__body">
-          <h3 class="partner__subtitle">{sawtooth.name}</h3>
-          <p class="partner__text">
-            Sawtooth is Idaho’s premier competitive Open club team. Named after the
-            Sawtooth mountain range, we compete in the Big Sky Section and the
-            Northwest Region.
-          </p>
-          <Button href="/partner-clubs/sawtooth-ultimate/">
-            Learn About Sawtooth
-          </Button>
+          <div class="partner__body">
+            <h3 class="partner__subtitle">{sawtooth.name}</h3>
+            <p class="partner__text">
+              Sawtooth is Idaho’s premier competitive Open club team. Named after the
+              Sawtooth mountain range, we compete in the Big Sky Section and the
+              Northwest Region.
+            </p>
+            <Button href="/partner-clubs/sawtooth-ultimate/">
+              Learn About Sawtooth
+            </Button>
+          </div>
+        </div>
+
+        <div class="partner">
+          <figure class="partner__media">
+            <img
+              src={images.sevenDevilsRegionals}
+              alt="Seven Devils women's club ultimate team posing together on the field at Northwest Regionals."
+              width="881"
+              height="501"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div class="partner__body">
+            <h3 class="partner__subtitle">{sevenDevils.name}</h3>
+            <p class="partner__text">{sevenDevils.intro}</p>
+            <Button href="/partner-clubs/seven-devils/">
+              Learn About Seven Devils
+            </Button>
+          </div>
         </div>
       </div>
     </Container>
@@ -249,6 +272,11 @@ const agreementContents = [
   /* -------------------------------------------------------------
    * Partner club feature
    * ----------------------------------------------------------- */
+
+  .partner-list {
+    display: grid;
+    gap: var(--space-7);
+  }
 
   .partner {
     display: grid;
@@ -442,7 +470,12 @@ const agreementContents = [
   }
 
   @media (min-width: 48rem) {
-    .partner {
+    .partner-list {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .partner {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: var(--space-7);
     }

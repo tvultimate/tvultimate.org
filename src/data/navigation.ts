@@ -44,6 +44,11 @@ export const navSections: NavSection[] = [
         label: 'Sawtooth Ultimate',
         summary: 'Our competitive Open club team.',
       },
+      {
+        href: '/partner-clubs/seven-devils/',
+        label: 'Seven Devils',
+        summary: "Boise's women's club Ultimate team.",
+      },
     ],
   },
   {

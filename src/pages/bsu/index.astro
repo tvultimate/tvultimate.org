@@ -13,7 +13,12 @@ import Button from '../../components/ui/Button.astro';
 import Card from '../../components/ui/Card.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { playHero, mamuZaldi, communityOpportunities } from '../../data/play';
+import {
+  playHero,
+  mamuZaldi,
+  communityOpportunities,
+  localTournaments,
+} from '../../data/play';
 import { contact } from '../../data/org';
 ---
 
@@ -107,6 +112,55 @@ import { contact } from '../../data/org';
               {item.image && (
                 <figure class="opp-card__media">
                   <img
+                    style={item.image.position ? `object-position: ${item.image.position}` : undefined}
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={item.image.width}
+                    height={item.image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
+              <div class="opp-card__body">
+                <p class="opp-card__eyebrow">{item.eyebrow}</p>
+                <h3 class="opp-card__title">{item.title}</h3>
+                <p class="opp-card__text">{item.body}</p>
+                <div class="opp-card__action">
+                  <Button
+                    href={item.href}
+                    variant="outline"
+                    size="md"
+                    external={item.external}
+                  >
+                    {item.cta}
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Local Tournaments -->
+  <Section id="local-tournaments" tone="page">
+    <Container>
+      <SectionHeader
+        eyebrow="Compete in Boise"
+        title="Local Tournaments"
+        lede="Two annual Treasure Valley Ultimate tournaments hosted right here in Meridian."
+      />
+
+      <div class="opp-grid">
+        {
+          localTournaments.map((item) => (
+            <Card as="article" class="opp-card">
+              {item.image && (
+                <figure class="opp-card__media">
+                  <img
+                    style={item.image.position ? `object-position: ${item.image.position}` : undefined}
                     src={item.image.src}
                     alt={item.image.alt}
                     width={item.image.width}
