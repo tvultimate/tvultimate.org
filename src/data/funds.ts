@@ -23,7 +23,7 @@ const prose = {
     heading: 'General Operating & Community Fund',
     body: 'Contributions to our General Fund provide shared field equipment (cones, scoreboards, medical kits), clinic supplies, community showcase events, and essential non-profit operating support. Because this fund is unrestricted, it is what lets us fill the gaps that no single programme can cover.',
     uses: [
-      'Shared field equipment — cones, scoreboards, and medical kits',
+      'Shared field equipment - cones, scoreboards, and medical kits',
       'Clinic supplies for youth and community events',
       'Community showcase events',
       'Essential non-profit operating support',

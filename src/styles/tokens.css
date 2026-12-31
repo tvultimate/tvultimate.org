@@ -1,5 +1,5 @@
 /*
- * Design tokens — the single source of truth for the visual system.
+ * Design tokens - the single source of truth for the visual system.
  *
  * Layering:
  *   1. Primitives   (--color-pine-*, --space-*)  raw values, never used by components
@@ -11,7 +11,7 @@
 
 :root {
   /* ---------------------------------------------------------------
-   * 1. Primitives — color
+   * 1. Primitives - color
    * ------------------------------------------------------------- */
 
   /* Evergreen: the valley, the pines, the club-team heritage. */
@@ -58,7 +58,7 @@
   --color-critical-600: #a52a2a;
 
   /* ---------------------------------------------------------------
-   * 2. Primitives — typography
+   * 2. Primitives - typography
    * ------------------------------------------------------------- */
 
   --font-display:
@@ -94,7 +94,7 @@
   --tracking-widest: 0.14em;
 
   /* ---------------------------------------------------------------
-   * 3. Primitives — space
+   * 3. Primitives - space
    * A single base unit powers the whole rhythm.
    * ------------------------------------------------------------- */
 
@@ -114,7 +114,7 @@
   --space-section-tight: clamp(2.5rem, 1.7rem + 4vw, 5rem);
 
   /* ---------------------------------------------------------------
-   * 4. Primitives — shape, line, depth
+   * 4. Primitives - shape, line, depth
    * ------------------------------------------------------------- */
 
   --radius-xs: 0.25rem;
@@ -133,7 +133,7 @@
   --shadow-lg: 0 0.75rem 2rem rgb(8 21 15 / 0.14), 0 0.125rem 0.5rem rgb(8 21 15 / 0.06);
 
   /* ---------------------------------------------------------------
-   * 5. Semantics — surface
+   * 5. Semantics - surface
    * Components reference these, never the primitives above.
    * ------------------------------------------------------------- */
 
@@ -157,7 +157,7 @@
   --surface-scrim: rgb(8 21 15 / 0.55);
 
   /* -------------------------------------------------------------
-   * 5b. Semantics — action buttons
+   * 5b. Semantics - action buttons
    *
    * The three visual weights, defined here rather than in the Button
    * component so that restating them per ground (see `.on-inverse`) re-themes
@@ -180,7 +180,7 @@
   --btn-quiet-bg-hover: var(--surface-sunken);
 
   /* ---------------------------------------------------------------
-   * 6. Semantics — text
+   * 6. Semantics - text
    * ------------------------------------------------------------- */
 
   --text-primary: var(--color-stone-900);
@@ -199,7 +199,7 @@
   --text-critical: var(--color-critical-600);
 
   /* ---------------------------------------------------------------
-   * 7. Semantics — line
+   * 7. Semantics - line
    * ------------------------------------------------------------- */
 
   --line-subtle: color-mix(in oklab, var(--color-stone-400) 45%, transparent);
@@ -211,7 +211,7 @@
   --line-inverse: color-mix(in oklab, var(--color-pine-300) 30%, transparent);
 
   /* ---------------------------------------------------------------
-   * 8. Semantics — focus
+   * 8. Semantics - focus
    * ------------------------------------------------------------- */
 
   --focus-ring-width: 0.1875rem;
@@ -220,7 +220,7 @@
   --focus-ring-color-inverse: var(--color-disc-300);
 
   /* ---------------------------------------------------------------
-   * 9. Semantics — layout & motion
+   * 9. Semantics - layout & motion
    * ------------------------------------------------------------- */
 
   --layout-max: 75rem;

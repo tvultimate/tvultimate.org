@@ -42,7 +42,7 @@ export const teamDivisions: readonly TeamDivision[] = [
   {
     id: 'youth',
     name: 'Youth Teams',
-    summary: 'Under 20 — six games: Friday pool play, Saturday bracket play.',
+    summary: 'Under 20 - six games: Friday pool play, Saturday bracket play.',
     teams: ['SkyView High School', 'Lone Peak High School', 'Sage International', 'Angels'],
   },
 ];
@@ -55,7 +55,7 @@ export const teamCount = teamDivisions.reduce(
 
 /**
  * A team the directors are still tracking. `note` is whatever is true right
- * now — a contact name, how likely the bid is, whether the roster will need to
+ * now - a contact name, how likely the bid is, whether the roster will need to
  * combine with another school.
  */
 export interface PendingTeam {

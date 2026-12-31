@@ -29,7 +29,7 @@ export interface PolicyClause {
    * The clause heading: an article, or the document's top-level heading where it
    * has no article level. Always an `h2`.
    *
-   * Everything one level down — a numbered section, an `(a)` enumeration — is a
+   * Everything one level down, a numbered section, an `(a)` enumeration, is a
    * run-in `term` inside the clause's blocks rather than a heading of its own.
    * That keeps one definition of a heading level across four very differently
    * shaped documents, and it is how the source documents read.

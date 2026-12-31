@@ -3,7 +3,7 @@
  *
  * This is the single source of truth for the header nav, the mobile drawer,
  * the footer index, and the sub-navigation on each page. Adding a page means
- * adding one entry to `navSections` — the header and footer both pick it up.
+ * adding one entry to `navSections` - the header and footer both pick it up.
  *
  * The exception is the policy pages under `/policies/`. They are reference
  * material rather than a section of the site, and they are deliberately kept out
@@ -33,6 +33,18 @@ export const navSections: NavSection[] = [
     href: '/play/',
     label: 'Play Ultimate',
     summary: 'City league, pickup, youth, college, and club teams in Boise.',
+    children: [
+      {
+        href: '/play/',
+        label: 'Play in Boise',
+        summary: 'Find leagues, pickup, high school, college, and club teams.',
+      },
+      {
+        href: '/what-is-ultimate/',
+        label: 'What Is Ultimate?',
+        summary: 'Basics of the game and why people love playing it.',
+      },
+    ],
   },
   {
     href: '/partner-clubs/',

@@ -2,8 +2,8 @@
  * Copy for the four Google Ads landing pages under `/battle-of-idaho/`.
  *
  * These pages are deliberately absent from `data/navigation.ts`: they exist
- * only to answer one audience each — a solo player, a young solo player, a
- * parent, a team captain — so every block below is written for that one
+ * only to answer one audience each - a solo player, a young solo player, a
+ * parent, a team captain - so every block below is written for that one
  * reader and skimmable on a phone. Both destinations on each page (the
  * registration form and the full tournament page) are fixed by the ad
  * campaigns.
@@ -185,7 +185,7 @@ const shorten = (text: string) =>
   );
 
 /**
- * "Fri, Nov 13 – Sat, Nov 14" — the division's `dates` with weekday names
+ * "Fri, Nov 13 – Sat, Nov 14" - the division's `dates` with weekday names
  * abbreviated, for the facts strip where the long form is too wide.
  */
 const shortDates = (id: string) => shorten(division(id)?.dates ?? '');
@@ -205,17 +205,17 @@ const daySchedule = (id: string) =>
   scheduleFor(id).map((slot) => ({ day: shorten(slot.day), detail: slot.detail }));
 
 /* ------------------------------------------------------------------ *
- * Page 1 — Free agents
+ * Page 1 - Free agents
  * ------------------------------------------------------------------ */
 
 export const freeAgentLanding: CampaignLanding = {
   path: '/battle-of-idaho/free-agent/',
   conversion: battleConversion,
-  title: `${tournament.name} ${tournament.year} — Free Agent Signup`,
-  description: `Sign up solo for the ${tournament.name} ${tournament.year} and get drafted onto a dedicated free agent squad — Mixed Adult (Sat–Sun) or Adult Open (Sat). Enter the raffle for a full refund.`,
+  title: `${tournament.name} ${tournament.year} - Free Agent Signup`,
+  description: `Sign up solo for the ${tournament.name} ${tournament.year} and get drafted onto a dedicated free agent squad - Mixed Adult (Sat–Sun) or Adult Open (Sat). Enter the raffle for a full refund.`,
   eyebrow: `${tournament.edition} · Free Agents · Mixed or Open`,
   heading: 'Play the Tourney for Free?',
-  lede: 'No team? No problem. Register solo and the directors draft you onto a dedicated Free Agent squad — Mixed Adult for the full weekend, or Adult Open for Saturday only.',
+  lede: 'No team? No problem. Register solo and the directors draft you onto a dedicated Free Agent squad - Mixed Adult for the full weekend, or Adult Open for Saturday only.',
   intro:
     'One of the best weekends of the fall happens at Heroes Park, and you do not need a roster to be part of it. Sign up as a free agent and we will place you on a squad built for players who came without one, in whichever division suits you.',
   benefits: {
@@ -226,7 +226,7 @@ export const freeAgentLanding: CampaignLanding = {
       {
         icon: 'users',
         title: 'Sign up solo, get drafted',
-        body: 'Register as an individual and we place you on a dedicated free agent squad — Mixed Adult or Adult Open. You show up, we play.',
+        body: 'Register as an individual and we place you on a dedicated free agent squad - Mixed Adult or Adult Open. You show up, we play.',
       },
       {
         icon: 'trophy',
@@ -236,7 +236,7 @@ export const freeAgentLanding: CampaignLanding = {
       {
         icon: 'disc',
         title: 'All skill levels, all roles',
-        body: 'Handlers, cutters, defenders, rookies — every roster is built to win and every roster needs bodies. Come as you are.',
+        body: 'Handlers, cutters, defenders, rookies - every roster is built to win and every roster needs bodies. Come as you are.',
       },
       {
         icon: 'calendar',
@@ -251,7 +251,7 @@ export const freeAgentLanding: CampaignLanding = {
     body: `Five free agents win a 100% refund and five more win 50% back. Register as a Free Agent, then email ${contact.battle.email} to lock your raffle entry in.`,
     link: {
       label: 'Email us to enter the raffle',
-      href: `mailto:${contact.battle.email}?subject=${encodeURIComponent('Free Agent Raffle entry — 2026 Battle of Idaho')}`,
+      href: `mailto:${contact.battle.email}?subject=${encodeURIComponent('Free Agent Raffle entry - 2026 Battle of Idaho')}`,
     },
   },
   details: [
@@ -286,7 +286,7 @@ export const freeAgentLanding: CampaignLanding = {
 };
 
 /* ------------------------------------------------------------------ *
- * Page 2 — Youth free agents
+ * Page 2 - Youth free agents
  * ------------------------------------------------------------------ */
 
 /**
@@ -312,11 +312,11 @@ const youthFreeAgentRules = [
 export const youthFreeAgentLanding: CampaignLanding = {
   path: '/battle-of-idaho/youth-free-agent/',
   conversion: battleConversion,
-  title: `${tournament.name} ${tournament.year} — Youth Free Agent Signup`,
-  description: `Sign up solo for the ${tournament.name} ${tournament.year} Youth Open and get drafted onto a dedicated youth free agent squad — Friday pool play and Saturday bracket play, for players under 20. ${youthFreeAgentFee} to play.`,
+  title: `${tournament.name} ${tournament.year} - Youth Free Agent Signup`,
+  description: `Sign up solo for the ${tournament.name} ${tournament.year} Youth Open and get drafted onto a dedicated youth free agent squad - Friday pool play and Saturday bracket play, for players under 20. ${youthFreeAgentFee} to play.`,
   eyebrow: `${tournament.edition} · Youth Free Agents · Under 20`,
-  heading: 'Play the Tourney — No Team Needed',
-  lede: 'No team? No problem. Register solo and the directors draft you onto a dedicated Youth Open squad — Friday pool play, Saturday bracket play, for players under 20.',
+  heading: 'Play the Tourney - No Team Needed',
+  lede: 'No team? No problem. Register solo and the directors draft you onto a dedicated Youth Open squad - Friday pool play, Saturday bracket play, for players under 20.',
   intro:
     'One of the best weekends of the fall happens at Heroes Park, and you do not need a roster to be part of it. Sign up as a youth free agent and we will place you on a squad built for players who came without one.',
   benefits: {
@@ -352,7 +352,7 @@ export const youthFreeAgentLanding: CampaignLanding = {
     body: freeAgentPolicy,
     link: {
       label: 'Email us about youth registration',
-      href: `mailto:${contact.youth.email}?subject=${encodeURIComponent('Youth Free Agent — 2026 Battle of Idaho')}`,
+      href: `mailto:${contact.youth.email}?subject=${encodeURIComponent('Youth Free Agent - 2026 Battle of Idaho')}`,
     },
   },
   details: [
@@ -369,21 +369,21 @@ export const youthFreeAgentLanding: CampaignLanding = {
     lede: 'Register as a youth free agent, then email us if you have any questions about the division.',
     primary: 'Register as a Youth Free Agent',
     href: campaignLinks.register,
-    note: `Youth free agents are ${youthFreeAgentFee}. Players under 20 — email ${contact.youth.email} if you need help registering.`,
+    note: `Youth free agents are ${youthFreeAgentFee}. Players under 20 - email ${contact.youth.email} if you need help registering.`,
   },
 };
 
 /* ------------------------------------------------------------------ *
- * Page 3 — Youth Open
+ * Page 3 - Youth Open
  * ------------------------------------------------------------------ */
 
 export const youthLanding: CampaignLanding = {
   path: '/battle-of-idaho/youth-open/',
-  title: `${tournament.name} ${tournament.year} — Youth Open (U20)`,
+  title: `${tournament.name} ${tournament.year} - Youth Open (U20)`,
   description: `Youth Open ultimate at Heroes Park, Meridian: pool play Friday Nov 13, bracket play Saturday Nov 14, for players under 20.`,
   eyebrow: `${tournament.edition} · Youth Open · Under 20`,
   heading: 'Level Up Their Frisbee Game',
-  lede: 'A fun, competitive weekend dedicated to growing youth sports in Idaho — and a place where young players level up in front of a real crowd.',
+  lede: 'A fun, competitive weekend dedicated to growing youth sports in Idaho - and a place where young players level up in front of a real crowd.',
   intro:
     'The Youth Open is our under-20 division, and it is the most direct way we have to grow the sport in this state. Two days of tournament ultimate, played by teenagers, coached on the sideline, in front of families and friends.',
   benefits: {
@@ -419,7 +419,7 @@ export const youthLanding: CampaignLanding = {
     body: `Pool play starts at ${youthStart} on Friday. Championship and consolation bracket play starts at ${youthBracket} on Saturday. Two days that fit a school weekend.`,
     link: {
       label: 'Ask us about the youth division',
-      href: `mailto:${contact.youth.email}?subject=${encodeURIComponent('Youth Open — 2026 Battle of Idaho')}`,
+      href: `mailto:${contact.youth.email}?subject=${encodeURIComponent('Youth Open - 2026 Battle of Idaho')}`,
     },
   },
   details: [
@@ -448,18 +448,18 @@ export const youthLanding: CampaignLanding = {
 };
 
 /* ------------------------------------------------------------------ *
- * Page 4 — Team registration
+ * Page 4 - Team registration
  * ------------------------------------------------------------------ */
 
 export const teamLanding: CampaignLanding = {
   path: '/battle-of-idaho/register-a-team/',
-  title: `${tournament.name} ${tournament.year} — Register a Team`,
+  title: `${tournament.name} ${tournament.year} - Register a Team`,
   description: `Register your Mixed Adult team for the ${tournament.name} ${tournament.year} at Heroes Park: $200 team bid with a $50 discount, 16 spots per division, five games guaranteed.`,
   eyebrow: `${tournament.edition} · Mixed Adult · Team Registration`,
   heading: 'Keep Your Season Going',
   lede: 'Gather your squad for the premier fall destination tournament in Idaho, then take home five games and a full weekend of film.',
   intro:
-    'The fall season is long and the weather is not. Battle of Idaho is the weekend that keeps a team together when the grass turns brown — a full tournament schedule, a real bracket, and one of the strongest fields in the region.',
+    'The fall season is long and the weather is not. Battle of Idaho is the weekend that keeps a team together when the grass turns brown - a full tournament schedule, a real bracket, and one of the strongest fields in the region.',
   benefits: {
     eyebrow: 'Why this one',
     title: 'The fall destination tournament',
@@ -493,7 +493,7 @@ export const teamLanding: CampaignLanding = {
     body: `Reply to ${contact.battle.email} and we will confirm your $200 team bid before registration closes.`,
     link: {
       label: 'Reply to claim $50 off',
-      href: `mailto:${contact.battle.email}?subject=${encodeURIComponent('$50 team bid discount — 2026 Battle of Idaho')}`,
+      href: `mailto:${contact.battle.email}?subject=${encodeURIComponent('$50 team bid discount - 2026 Battle of Idaho')}`,
     },
   },
   details: [

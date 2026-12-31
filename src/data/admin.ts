@@ -2,8 +2,8 @@
  * The index behind `/admin/`: every page and destination the organisation
  * runs, including the ones that never appear in the menu or the sitemap.
  *
- * Assembled from the same modules the site renders from — the navigation, the
- * policy list, the campaign landings, the registration links — so a new page
+ * Assembled from the same modules the site renders from - the navigation, the
+ * policy list, the campaign landings, the registration links - so a new page
  * shows up here by existing, not by someone remembering to add it twice.
  *
  * A handful of paths are listed by hand because nothing else owns them: the
@@ -105,7 +105,7 @@ const destinationGroup: AdminGroup = {
     {
       label: 'Battle of Idaho registration',
       href: links.battleRegistration,
-      note: 'Teams, free agents, youth and adult — all start here',
+      note: 'Teams, free agents, youth and adult - all start here',
     },
     { label: 'Discord', href: links.discord },
     { label: 'YouTube', href: links.youtube },
@@ -118,7 +118,7 @@ const fundGroup: AdminGroup = {
   title: 'Donation forms',
   summary: 'One Zeffy form per fund, each also described on its own page.',
   links: Object.values(funds).map((fund) => ({
-    label: `${fund.name} — Zeffy form`,
+    label: `${fund.name} - Zeffy form`,
     href: fund.href,
   })),
 };
@@ -175,7 +175,7 @@ export const adminLinkCount = adminGroups.reduce(
  * This is a client-side gate, not authentication. The page is static HTML on a
  * CDN: anyone who reads the bundle can find this string, and every link below
  * is already public. It keeps the index out of the way of a visitor who
- * guesses the URL — nothing more. Do not put anything private behind it.
+ * guesses the URL - nothing more. Do not put anything private behind it.
  */
 export const adminPassword = 'This is a test password.';
 

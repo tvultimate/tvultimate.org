@@ -27,7 +27,7 @@ const { slug } = Astro.props;
 const fund = fundDetails[slug];
 ---
 
-<BaseLayout title={`${fund.name} — Treasure Valley Ultimate`} description={fund.blurb}>
+<BaseLayout title={`${fund.name} - Treasure Valley Ultimate`} description={fund.blurb}>
   <PageHero eyebrow="Donations and Dues" title={fund.name} lede={fund.blurb}>
     <div class="fundpage__actions">
       <Button href={fund.href} variant="solid" size="lg" external>
@@ -100,7 +100,7 @@ const fund = fundDetails[slug];
         title={`Donation form for ${fund.name}`}
       />
       <p class="fundpage__secure">
-        Zeffy processes card details directly — they never touch this site.
+        Zeffy processes card details directly - they never touch this site.
       </p>
     </Container>
   </Section>

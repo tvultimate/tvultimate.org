@@ -22,8 +22,8 @@ export const org = {
 /**
  * Brand and editorial assets, recovered from the archived previous site.
  *
- * Provenance for every file — which page it came from, what it depicts, and
- * where it is contextually accurate — is recorded in `public/img/manifest.json`.
+ * Provenance for every file - which page it came from, what it depicts, and
+ * where it is contextually accurate - is recorded in `public/img/manifest.json`.
  *
  * Check `contexts` before placing an image, and do not rely on the filename:
  * `action` and `rosterBoise` are Sawtooth club-team photos, while `boiTeam` is
@@ -103,7 +103,7 @@ export const images = {
   aerialCircle: '/img/aerial-circle.jpg',
   /**
    * Aerial of a group spelling letters on turf. Adult players, not a youth
-   * programme — it was recovered under a youth filename and mislabelled as
+   * programme - it was recovered under a youth filename and mislabelled as
    * such. Media-services context only.
    */
   aerialBus: '/img/aerial-bus.jpg',
@@ -284,7 +284,7 @@ export const fundOrder = ['general', 'youth', 'sevenDevils', 'sawtooth', 'sponso
  * Zeffy is addressed by this slug in both the embed endpoint and the hosted
  * page, so deriving it keeps one source of truth: a fund's `href` is written
  * once and everything else follows. Deriving rather than storing a second copy
- * is what stops the embedded form and the outbound link from drifting apart —
+ * is what stops the embedded form and the outbound link from drifting apart -
  * they once did, when an internal slug was passed here by mistake.
  */
 export const zeffySlug = (href: string): string =>

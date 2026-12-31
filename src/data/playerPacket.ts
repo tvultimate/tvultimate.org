@@ -3,8 +3,8 @@
  *
  * The packet is the reference document a captain reads on the way to the
  * fields, so its copy follows the printed PDF section for section. Facts that
- * already live elsewhere on the site — the divisions, directors, food vendors,
- * Discord invite, and donation form — are imported rather than retyped, so the
+ * already live elsewhere on the site - the divisions, directors, food vendors,
+ * Discord invite, and donation form - are imported rather than retyped, so the
  * web page and the PDF cannot drift apart on the details that matter.
  */
 
@@ -144,7 +144,7 @@ export const packetRules = [
 
 export const communications = {
   intro:
-    'For all real-time updates — weather, schedule changes, and score tracking — join our Discord channel.',
+    'For all real-time updates, weather, schedule changes, and score tracking, join our Discord channel.',
   href: links.discord,
 } as const;
 
@@ -246,5 +246,5 @@ export const packetClosing = {
   feedback: 'Your feedback is always welcome at',
   feedbackEmail: contact.battle.email,
   thanks: 'Thank you, and have a great weekend!',
-  signature: '— Jason Burner, TD',
+  signature: '- Jason Burner, TD',
 } as const;

@@ -45,7 +45,7 @@ export const fundsAndCapitalManagement: PolicyDocument = {
           items: [
             'General Fund (Checking): central operating account for non-restricted community donations, sponsorships, tournament merchandise profits, vendor fees, administrative fees, insurance premiums, software subscriptions, and general partner club support grants.',
             'Sawtooth Fund (Checking): dedicated, restricted team account for the partner Open club team, Sawtooth.',
-            'Youth Fund (Checking): dedicated restricted account supporting youth Ultimate athletes across the Treasure Valley — need-based scholarships, clinic subsidies, school equipment, and junior travel support.',
+            'Youth Fund (Checking): dedicated restricted account supporting youth Ultimate athletes across the Treasure Valley - need-based scholarships, clinic subsidies, school equipment, and junior travel support.',
             'Battle of Idaho Spending (Checking): active operational tournament checking account used to collect tournament registrations and bid fees and to pay direct event expenses (fields, insurance, food, trainer, discs and swag).',
             'Battle of Idaho Seed Savings (Savings): dedicated interest-bearing reserve account holding seed funds retained across tournament cycles to cover upfront deposits and down payments for future Battle of Idaho events.',
             'Business Savings (Savings): general corporate interest-bearing reserve account for emergency buffers, long-term capital projects, and organizational reserves.',
@@ -66,7 +66,7 @@ export const fundsAndCapitalManagement: PolicyDocument = {
           term: 'Section 1. Partner Club Team Funds & Captain Discretion.',
           items: [
             '100% Captain Discretion: funds deposited into a dedicated partner club account (such as the Sawtooth Fund or any future partner club checking account) are held for the exclusive use of that specific team. All decisions regarding the allocation and expenditure of these funds are made 100% at the discretion of the club team’s captains and leadership.',
-            'Permitted Uses: clubs can spend their money however they want to advance their athletic and seasonal goals — tournament bids, travel lodging, transit, practice fields, jerseys, team gear, coaching stipends, team social events — as long as the account maintains a positive balance and does not incur debt.',
+            'Permitted Uses: clubs can spend their money however they want to advance their athletic and seasonal goals - tournament bids, travel lodging, transit, practice fields, jerseys, team gear, coaching stipends, team social events - as long as the account maintains a positive balance and does not incur debt.',
             'Autonomous Logging: clubs do not need prior board approval for their purchases. Clubs must maintain their own internal financial tracking sheet and provide it to the Treasurer for yearly corporate accounting.',
           ],
         },
@@ -167,7 +167,7 @@ export const fundsAndCapitalManagement: PolicyDocument = {
         {
           kind: 'term',
           term: 'Section 1. Mandatory Receipt Uploads to Relay.',
-          body: 'All receipts, invoices, and payment confirmations for any transaction — physical card, digital card, check, or electronic transfer — must be uploaded directly under the “Expenses” tab in Relay Banking.',
+          body: 'All receipts, invoices, and payment confirmations for any transaction, physical card, digital card, check, or electronic transfer, must be uploaded directly under the “Expenses” tab in Relay Banking.',
         },
         {
           kind: 'term',

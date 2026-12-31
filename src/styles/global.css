@@ -3,7 +3,7 @@
  *
  * Rule of the codebase: anything that renders the same *kind* of thing
  * anywhere on the site is styled HERE, from tokens, once. Components
- * handle layout and composition only — they do not restyle `h2` or `p`.
+ * handle layout and composition only - they do not restyle `h2` or `p`.
  */
 
 *,

@@ -122,7 +122,7 @@ export const sawtoothReport: ReportSection[] = [
     highlights: [{ label: 'Giving Back', value: '$1,200', note: 'Donated to local teams and organizations' }],
     details: [
       'Because of your support, Sawtooth donated over $1,200 to local ultimate teams and organizations in 2025.',
-      '2025 was about more than the 8-8 record — the 32 practices, the 8 rookies finding their stride, and the $1,200 put back into the community we love.',
+      '2025 was about more than the 8-8 record - the 32 practices, the 8 rookies finding their stride, and the $1,200 put back into the community we love.',
       'Huge thanks to the 51 players who put in the work. Excited to see how 2026 builds on 2025.',
     ],
   },

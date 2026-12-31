@@ -22,14 +22,14 @@ export const notice = {
   /**
    * Dismissal is remembered per device under a key built from this id, so the
    * same visitor is not told the same thing twice. Bumping it re-shows the
-   * notice to everyone who had cleared it — which is what you want when the
+   * notice to everyone who had cleared it - which is what you want when the
    * message changes, since the old dismissal was an answer to older copy.
    */
   id: 'ulticentral-outage-2026-10-registration-open',
 
   title: 'Ulticentral is down',
   body: [
-    'All Ulticentral sites are down, possibly through the weekend. You can still register with us — as a ',
+    'All Ulticentral sites are down, possibly through the weekend. You can still register with us - as a ',
     { label: 'team', href: links.battleRegistration },
     ', or as an ',
     { label: 'individual', href: links.battleRegistration },

@@ -95,7 +95,7 @@ export const boardGovernance: PolicyDocument = {
           body: 'A Director shall remain in their seat continuously until one of the following occurs:',
           items: [
             'Voluntary Resignation: the Director chooses to step down.',
-            'Loss of Role Criteria: a Division Director ceases to meet the mandatory qualification criteria — for example, no longer an active player, coach, or leader for the represented division or partner club, or the affiliated club disbands or terminates its partnership.',
+            'Loss of Role Criteria: a Division Director ceases to meet the mandatory qualification criteria - for example, no longer an active player, coach, or leader for the represented division or partner club, or the affiliated club disbands or terminates its partnership.',
             'Formal Removal: the Director is voted off the Board according to the removal procedures set out under Cessation of Service & Removal.',
           ],
         },

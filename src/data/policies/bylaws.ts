@@ -1,5 +1,5 @@
 /**
- * Treasure Valley Ultimate, Inc. — Bylaws.
+ * Treasure Valley Ultimate, Inc. - Bylaws.
  *
  * Adopted by the board. Article headings are level 2, the numbered sections
  * beneath them level 3, and the `(a)`/`(b)` enumerations are run-in labels.

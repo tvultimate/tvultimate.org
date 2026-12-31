@@ -53,7 +53,7 @@ interface Props {
   /**
    * The Google Ads account this page reports to. It defaults to the site's
    * account, so every public page is measured and Ads can verify the tag from
-   * any URL. Pass `null` to opt a page out — `/admin/` does, so staff visits
+   * any URL. Pass `null` to opt a page out - `/admin/` does, so staff visits
    * to the link index are not sent to Google or counted in remarketing
    * audiences.
    */
@@ -79,7 +79,7 @@ const {
     {/*
       Before anything paints: a visitor who cleared this notice on this device
       must not see it flash back in for a frame. The attribute is read by
-      `SiteNotice`'s scoped CSS, and set again by its close button — one
+      `SiteNotice`'s scoped CSS, and set again by its close button - one
       mechanism for both the first load and the dismissal.
     */}
     <script is:inline define:vars={{ noticeDismissKey }}>

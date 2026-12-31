@@ -1,5 +1,5 @@
 /**
- * Battle of Idaho — the league's flagship tournament. Facts are separated
+ * Battle of Idaho - the league's flagship tournament. Facts are separated
  * from presentation so the detail grid, schedule, and rules list can each
  * render from the same source without copy-paste drift.
  */
@@ -17,8 +17,8 @@ export const tournament = {
   /**
    * Sponsors, thanked at the foot of the tournament page. Most logos were
    * recovered from the archived tournament page; ICCU is newer artwork supplied
-   * by the sponsor. Provenance for every file — which page it came from, what it
-   * depicts, and where it is contextually accurate — is recorded in
+   * by the sponsor. Provenance for every file - which page it came from, what it
+   * depicts, and where it is contextually accurate - is recorded in
    * `public/img/manifest.json`. Intrinsic dimensions are carried with each mark
    * so the wall reserves the right space before the files land.
    */
@@ -99,8 +99,8 @@ export const scheduleNote =
  *
  * The early-bird tier ran to the end of September and is gone now that we are
  * in October, so general registration is the only team fee. The free-agent fee
- * is not stated on the old page — it only says free agents are placed on a
- * dedicated team — so that figure comes from the tournament directors and is
+ * is not stated on the old page - it only says free agents are placed on a
+ * dedicated team - so that figure comes from the tournament directors and is
  * flagged as current-only in the sources doc. The youth free-agent rate is
  * likewise a directors' figure.
  */

@@ -24,7 +24,7 @@
  *
  * Sizing: the `<svg>` carries no `viewBox`. Its width and height attributes
  * give it an intrinsic ratio, so it behaves as a replaced element exactly like
- * the `<img>` it replaces — `inline-size` plus `block-size: auto` still works.
+ * the `<img>` it replaces - `inline-size` plus `block-size: auto` still works.
  * The symbol brings its own `viewBox` and `preserveAspectRatio`, so it is fitted
  * and centred inside that box by the browser.
  */
@@ -49,7 +49,7 @@ interface Props {
    * to `.name[data-astro-cid-<caller>]`, and this component's root element
    * carries only its own scope id, so they never match. To size or place the
    * logo, set `--sawtooth-logo-width` and any layout on a wrapper element the
-   * caller owns — custom properties inherit through, so they reach the logo
+   * caller owns - custom properties inherit through, so they reach the logo
    * regardless of scoping.
    */
   class?: string;

@@ -44,6 +44,7 @@ const ROUTES = [
   '/battle-of-idaho/player-packet/',
   '/big-sky-brawl/',
   '/play/',
+  '/what-is-ultimate/',
   '/bsu/',
   // Google Ads landing pages. Unlinked from the navigation, audited like any
   // other route.

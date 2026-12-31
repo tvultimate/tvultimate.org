@@ -1,5 +1,5 @@
 /**
- * Big Sky Brawl — early-season college club tournament hosted in Meridian, ID.
+ * Big Sky Brawl - early-season college club tournament hosted in Meridian, ID.
  */
 
 export const bigSkyBrawl = {
@@ -32,7 +32,7 @@ export const bsbDetails = [
   },
   {
     title: 'Sanctioning Status',
-    body: 'Big Sky Brawl has traditionally been a USAU-sanctioned tournament. This year, there is a chance we run unsanctioned to keep costs lower and open the door for more teams to attend — final status will be confirmed with registered captains.',
+    body: 'Big Sky Brawl has traditionally been a USAU-sanctioned tournament. This year, there is a chance we run unsanctioned to keep costs lower and open the door for more teams to attend - final status will be confirmed with registered captains.',
   },
   {
     title: 'Saturday Evening Dinner',
