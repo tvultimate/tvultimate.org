@@ -6,10 +6,10 @@
 import { images } from './org';
 
 export const generalPlayHero = {
-  eyebrow: 'Get Connected · Treasure Valley',
-  title: 'Play Ultimate in the Treasure Valley',
+  eyebrow: 'Boise · Meridian · Nampa · Treasure Valley',
+  title: 'Ultimate Frisbee in Boise & the Treasure Valley',
   lede:
-    'Whether you are brand new to throwing a disc or looking for competitive regional club play, there is a welcoming place to play ultimate frisbee across Boise and the Treasure Valley.',
+    'Whether you are brand new to throwing a disc or looking for competitive regional club play, there is a welcoming place to play ultimate frisbee across Boise, Meridian, Nampa, and the Treasure Valley.',
 } as const;
 
 export const playHero = {
@@ -131,6 +131,25 @@ export const communityOpportunities: PlayOpportunity[] = [
     },
   },
 ];
+
+export const playFaq = [
+  {
+    q: 'Where can I play pickup ultimate frisbee in Boise?',
+    a: 'Local pickup games across Boise, Meridian, and Nampa are coordinated in the Boise Ultimate Discord. Games are free, beginner-friendly, and open to anyone who wants to come out and play.',
+  },
+  {
+    q: 'Are there beginner ultimate frisbee leagues in Boise or Meridian?',
+    a: 'Yes — Boise Ultimate Scene (BUS) runs seasonal city leagues for all skill levels across the Boise and Treasure Valley area, welcoming first-time players and veterans alike.',
+  },
+  {
+    q: 'How can high school or youth players get started in the Treasure Valley?',
+    a: 'High school players across Boise, Meridian, Nampa, and Eagle can join school teams, homeschool teams, or combined squads even if their school does not currently have a team.',
+  },
+  {
+    q: "Are there college, women's, and men's club ultimate teams in Boise?",
+    a: "Yes! Boise State students can play with Mamu Zaldi at Caven-Williams Sports Complex, women's club players can connect with Seven Devils, and competitive men's club players can try out for Sawtooth Ultimate.",
+  },
+] as const;
 
 export const localTournaments: PlayOpportunity[] = [
   {

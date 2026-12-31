@@ -17,8 +17,27 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteNotice from '../components/SiteNotice.astro';
 import GoogleAdsTag from '../components/GoogleAdsTag.astro';
 import { adsAccounts } from '../data/ads';
-import { images } from '../data/org';
+import { images, org, contact, links } from '../data/org';
 import { notice, noticeDismissKey } from '../data/notice';
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsOrganization',
+  name: org.name,
+  legalName: org.legalName,
+  url: `https://${org.domain}/`,
+  logo: `https://${org.domain}${images.logo}`,
+  sport: 'Ultimate Frisbee',
+  email: contact.general.email,
+  nonprofitStatus: 'Nonprofit501c3',
+  areaServed: [
+    { '@type': 'City', name: 'Boise', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+    { '@type': 'City', name: 'Meridian', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+    { '@type': 'City', name: 'Nampa', containedInPlace: { '@type': 'State', name: 'Idaho' } },
+    { '@type': 'Place', name: 'Treasure Valley, Idaho' },
+  ],
+  sameAs: [links.youtube, links.discord],
+};
 
 interface Props {
   title: string;
@@ -83,6 +102,8 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={images.logo} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

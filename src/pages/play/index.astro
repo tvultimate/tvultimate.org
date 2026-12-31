@@ -18,6 +18,7 @@ import {
   mamuZaldi,
   communityOpportunities,
   localTournaments,
+  playFaq,
 } from '../../data/play';
 import { contact } from '../../data/org';
 
@@ -40,8 +41,8 @@ const allOpportunities = [
 ---
 
 <BaseLayout
-  title="Play Ultimate in the Treasure Valley — Treasure Valley Ultimate"
-  description="Get connected with Boise ultimate frisbee: city leagues, free pickup, high school & youth teams, Boise State Mamu Zaldi, Seven Devils, and Sawtooth Ultimate."
+  title="Ultimate Frisbee in Boise, Meridian & Nampa — Play in the Treasure Valley"
+  description="Find ultimate frisbee in Boise, Meridian, Nampa, and the Treasure Valley: beginner-friendly city leagues, free local pickup, high school ultimate, Boise State Mamu Zaldi, Seven Devils, and Sawtooth Ultimate."
 >
   <PageHero
     eyebrow={generalPlayHero.eyebrow}
@@ -165,6 +166,27 @@ const allOpportunities = [
     </Container>
   </Section>
 
+  <!-- Local FAQ -->
+  <Section id="faq" tone="page">
+    <Container>
+      <SectionHeader
+        eyebrow="Common questions"
+        title="Playing Ultimate in Boise & the Treasure Valley"
+      />
+
+      <dl class="play-faq">
+        {
+          playFaq.map((item) => (
+            <div class="play-faq__item">
+              <dt class="play-faq__q">{item.q}</dt>
+              <dd class="play-faq__a">{item.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Container>
+  </Section>
+
   <!-- Closing help band -->
   <Section tone="inverse">
     <Container>
@@ -271,6 +293,36 @@ const allOpportunities = [
     margin-block-start: var(--space-2);
   }
 
+  .play-faq {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+  }
+
+  .play-faq__item {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--surface-raised);
+    border: var(--border-width) solid var(--line-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .play-faq__q {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .play-faq__a {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    max-inline-size: var(--layout-measure);
+  }
+
   .play-help {
     display: grid;
     gap: var(--space-5);
@@ -303,7 +355,8 @@ const allOpportunities = [
   }
 
   @media (min-width: 48rem) {
-    .opp-grid {
+    .opp-grid,
+    .play-faq {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
