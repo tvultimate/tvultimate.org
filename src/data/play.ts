@@ -73,8 +73,8 @@ export const communityOpportunities: PlayOpportunity[] = [
     id: 'pickup',
     eyebrow: 'Free & Welcoming · Community Hub',
     title: 'Local Pickup & Community Discord',
-    body: 'Pickup games and most local ultimate opportunities are posted in the Boise Ultimate Discord. Anyone is welcome to come out to pickup - it is a great learning experience with nice, welcoming people.',
-    cta: 'Join the Pickup Discord',
+    body: 'Pickup games and most local ultimate opportunities are posted in the "Ultimate in the Treasure Valley" Discord. Anyone is welcome to come out to pickup - it is a great learning experience with nice, welcoming people.',
+    cta: 'Join the "Ultimate in the Treasure Valley" Discord',
     href: 'https://discord.gg/3fftzfpkUT',
     external: true,
     image: {
@@ -135,7 +135,7 @@ export const communityOpportunities: PlayOpportunity[] = [
 export const playFaq = [
   {
     q: 'Where can I play pickup ultimate frisbee in Boise?',
-    a: 'Local pickup games across Boise, Meridian, and Nampa are coordinated in the Boise Ultimate Discord. Games are free, beginner-friendly, and open to anyone who wants to come out and play.',
+    a: 'Local pickup games across Boise, Meridian, and Nampa are coordinated in the "Ultimate in the Treasure Valley" Discord. Games are free, beginner-friendly, and open to anyone who wants to come out and play.',
   },
   {
     q: 'Are there beginner ultimate frisbee leagues in Boise or Meridian?',
