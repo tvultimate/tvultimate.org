@@ -1,0 +1,56 @@
+---
+/**
+ * Compact icon + label metadata row rendered inside tournament PageHero blocks
+ * (shared by Battle of Idaho and Big Sky Brawl).
+ */
+
+import Icon from '../../ui/Icon.astro';
+
+export interface HeroMetaItem {
+  icon: 'calendar' | 'pin' | 'users';
+  text: string;
+}
+
+interface Props {
+  items: readonly HeroMetaItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="hero-meta">
+  {
+    items.map((item) => (
+      <li class="hero-meta__item">
+        <span class="hero-meta__icon" aria-hidden="true">
+          <Icon name={item.icon} />
+        </span>
+        {item.text}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    list-style: none;
+  }
+
+  .hero-meta__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-pine-200);
+  }
+
+  .hero-meta__icon {
+    color: var(--color-sunset-300);
+  }
+</style>

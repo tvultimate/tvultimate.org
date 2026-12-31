@@ -1,7 +1,11 @@
 ---
 /**
- * `/bsu/` - Hidden QR-code landing page for the BSU Women's Basketball
- * halftime mini-ultimate showcase (noindex, out of nav & sitemap).
+ * `/bsu/`: Hidden QR-code landing page for the Boise State Women's Basketball
+ * halftime mini-ultimate showcase (`noindex`, excluded from nav and sitemap).
+ *
+ * Owner context: QR code at `public/documents/bsu-halftime-qr.png` points here.
+ * Spotlights BSU's Mamu Zaldi club first, then shows non-students every way to
+ * play in the Treasure Valley plus Local Tournaments.
  */
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -10,16 +14,16 @@ import Section from '../../components/ui/Section.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import Button from '../../components/ui/Button.astro';
-import Card from '../../components/ui/Card.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
+import OpportunityGrid from '../../components/sections/OpportunityGrid.astro';
+import PlayHelpBand from '../../components/sections/PlayHelpBand.astro';
 import {
   playHero,
   mamuZaldi,
   communityOpportunities,
   localTournaments,
 } from '../../data/play';
-import { contact } from '../../data/org';
 ---
 
 <BaseLayout
@@ -102,45 +106,9 @@ import { contact } from '../../data/org';
       <SectionHeader
         eyebrow="Not a BSU student?"
         title="Lots of ways to play around Boise"
-        lede="From casual pickup and city leagues to youth teams and competitive club ultimate, the Treasure Valley community has an option for every age and experience level."
+        lede="From casual pickup and city leagues to high school teams and competitive club ultimate, the Treasure Valley community has an option for every age and experience level."
       />
-
-      <div class="opp-grid">
-        {
-          communityOpportunities.map((item) => (
-            <Card as="article" class="opp-card">
-              {item.image && (
-                <figure class="opp-card__media">
-                  <img
-                    style={item.image.position ? `object-position: ${item.image.position}` : undefined}
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              )}
-              <div class="opp-card__body">
-                <p class="opp-card__eyebrow">{item.eyebrow}</p>
-                <h3 class="opp-card__title">{item.title}</h3>
-                <p class="opp-card__text">{item.body}</p>
-                <div class="opp-card__action">
-                  <Button
-                    href={item.href}
-                    variant="outline"
-                    size="md"
-                    external={item.external}
-                  >
-                    {item.cta}
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          ))
-        }
-      </div>
+      <OpportunityGrid items={communityOpportunities} />
     </Container>
   </Section>
 
@@ -152,78 +120,11 @@ import { contact } from '../../data/org';
         title="Local Tournaments"
         lede="Two annual Treasure Valley Ultimate tournaments hosted right here in Meridian."
       />
-
-      <div class="opp-grid">
-        {
-          localTournaments.map((item) => (
-            <Card as="article" class="opp-card">
-              {item.image && (
-                <figure class="opp-card__media">
-                  <img
-                    style={item.image.position ? `object-position: ${item.image.position}` : undefined}
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              )}
-              <div class="opp-card__body">
-                <p class="opp-card__eyebrow">{item.eyebrow}</p>
-                <h3 class="opp-card__title">{item.title}</h3>
-                <p class="opp-card__text">{item.body}</p>
-                <div class="opp-card__action">
-                  <Button
-                    href={item.href}
-                    variant="outline"
-                    size="md"
-                    external={item.external}
-                  >
-                    {item.cta}
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          ))
-        }
-      </div>
+      <OpportunityGrid items={localTournaments} />
     </Container>
   </Section>
 
-  <!-- Closing help band -->
-  <Section tone="inverse">
-    <Container>
-      <div class="play-help">
-        <div>
-          <Eyebrow>Questions?</Eyebrow>
-          <h2 class="play-help__title">Not sure where to start?</h2>
-          <p class="play-help__text">
-            Hop into the "Ultimate in the Treasure Valley" Discord or email us at{' '}
-            <a class="play-help__link" href={`mailto:${contact.general.email}`}>
-              {contact.general.email}
-            </a>{' '}
-            and we will help point you to the right field.
-          </p>
-        </div>
-
-        <div class="play-help__actions">
-          <Button
-            href="https://discord.gg/3fftzfpkUT"
-            variant="solid"
-            size="lg"
-            external
-          >
-            Join the Discord
-          </Button>
-          <Button href={`mailto:${contact.general.email}`} variant="quiet" size="lg">
-            Email {contact.general.email}
-          </Button>
-        </div>
-      </div>
-    </Container>
-  </Section>
+  <PlayHelpBand />
 </BaseLayout>
 
 <style>
@@ -323,101 +224,10 @@ import { contact } from '../../data/org';
     block-size: auto;
   }
 
-  .opp-grid {
-    display: grid;
-    gap: var(--space-5);
-    margin-block-start: var(--space-5);
-  }
-
-  .opp-card {
-    display: grid;
-    gap: var(--space-4);
-    align-content: start;
-    block-size: 100%;
-  }
-
-  .opp-card__media {
-    margin: 0;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: var(--surface-sunken);
-  }
-
-  .opp-card__media img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-
-  .opp-card__body {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-  }
-
-  .opp-card__eyebrow {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
-    color: var(--text-warm);
-  }
-
-  .opp-card__title {
-    font-size: var(--text-lg);
-  }
-
-  .opp-card__text {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--text-secondary);
-  }
-
-  .opp-card__action {
-    margin-block-start: var(--space-2);
-  }
-
-  .play-help {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .play-help__title {
-    font-size: var(--text-2xl);
-    margin-block: var(--space-3) var(--space-3);
-  }
-
-  .play-help__text {
-    font-size: var(--text-md);
-    line-height: var(--leading-relaxed);
-    color: var(--color-pine-100);
-    max-inline-size: var(--layout-measure);
-  }
-
-  .play-help__link {
-    display: inline-block;
-    padding-block: var(--space-2);
-    font-weight: 650;
-    color: var(--color-disc-300);
-  }
-
-  .play-help__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    align-items: center;
-  }
-
   @media (min-width: 48rem) {
     .mamu {
       grid-template-columns: minmax(0, 1.35fr) auto;
       gap: var(--space-8);
-    }
-
-    .opp-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

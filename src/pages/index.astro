@@ -1,6 +1,13 @@
 ---
 /**
- * Home page. Opens with the feature hero, then the shared home sections.
+ * Home page. Opens with the full-viewport feature hero, then shared sections.
+ *
+ * Owner context:
+ * - Hero keeps a single primary CTA ("Support our Mission") after dropping the
+ *   old "4th Annual Battle of Idaho" button, plus a centered pulsing downward
+ *   chevron in `slot="bottom"` so visitors know to scroll past the hero.
+ * - Title and description explicitly target Boise, Meridian, Nampa, and the
+ *   Treasure Valley to support local SEO.
  */
 
 import BaseLayout from '../layouts/BaseLayout.astro';

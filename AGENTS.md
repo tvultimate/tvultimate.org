@@ -175,6 +175,30 @@ Use semantic elements, one `h1` per page, labelled form controls, visible
 focus rings that are never removed without a replacement, and
 `prefers-reduced-motion` fallbacks for animation.
 
+### Copy, Branding & Workflow Conventions
+
+- **No em-dashes (`—`) anywhere on the site.** Use commas, colons, periods,
+  parentheses, or `|` / `-` in titles instead.
+- **Always check with the site owner before pushing to `main`.** Pushing to
+  `main` triggers Cloudflare auto-deploy to `tvultimate.org` and the GitHub
+  Actions QA gate (`.github/workflows/qa_and_notify.yml`), which posts pass/fail
+  alerts to Discord (`npm run test:notify` locally).
+- **Exact community Discord name:** Always refer to the local pickup/community
+  server as the **"Ultimate in the Treasure Valley" Discord** (never "Boise
+  Ultimate Discord").
+- **Social links use brand icons:** Use `src/components/ui/SocialIcon.astro`
+  wherever linking Instagram, Facebook, Discord, or YouTube.
+- **Unlisted / archived routes:**
+  - `/battle-of-idaho-2026/` stays out of navigation but remains live and
+    crawlable in `robots.txt` / sitemap so old links continue to resolve.
+  - `/bsu/` is a `noindex`, unlisted QR landing page for the Boise State
+    Women's Basketball halftime showcase (`public/documents/bsu-halftime-qr.png`).
+  - `/play/` is the public equal-representation Boise/Meridian/Nampa directory
+    (`public/documents/play-ultimate-qr.png`), paired with `/what-is-ultimate/`.
+- **Club theming:** Club-specific palettes (such as `.theme-devils` purple +
+  pink for Seven Devils) live in `src/styles/tokens.css`, never as hard-coded
+  hex values inside pages or components.
+
 ---
 
 ## Documentation

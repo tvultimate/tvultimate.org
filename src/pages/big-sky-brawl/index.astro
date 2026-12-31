@@ -12,7 +12,7 @@ import Card from '../../components/ui/Card.astro';
 import Grid from '../../components/ui/Grid.astro';
 import Button from '../../components/ui/Button.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
-import Icon from '../../components/ui/Icon.astro';
+import HeroMeta from '../../components/sections/tournament/HeroMeta.astro';
 import { bigSkyBrawl, bsbHighlights, bsbDetails } from '../../data/bigSkyBrawl';
 import { contact, links } from '../../data/org';
 ---
@@ -26,20 +26,13 @@ import { contact, links } from '../../data/org';
     title={bigSkyBrawl.title}
     lede={bigSkyBrawl.lede}
   >
-    <ul class="bsb__hero-meta">
-      <li class="bsb__hero-meta-item">
-        <span class="bsb__hero-meta-icon"><Icon name="calendar" /></span>
-        {bigSkyBrawl.targetDates}
-      </li>
-      <li class="bsb__hero-meta-item">
-        <span class="bsb__hero-meta-icon"><Icon name="pin" /></span>
-        {bigSkyBrawl.location}, {bigSkyBrawl.city}
-      </li>
-      <li class="bsb__hero-meta-item">
-        <span class="bsb__hero-meta-icon"><Icon name="users" /></span>
-        {bigSkyBrawl.divisionsSummary}
-      </li>
-    </ul>
+    <HeroMeta
+      items={[
+        { icon: 'calendar', text: bigSkyBrawl.targetDates },
+        { icon: 'pin', text: `${bigSkyBrawl.location}, ${bigSkyBrawl.city}` },
+        { icon: 'users', text: bigSkyBrawl.divisionsSummary },
+      ]}
+    />
 
     <div class="bsb__hero-actions">
       <Button href="#questions" variant="solid" size="lg">
@@ -130,28 +123,6 @@ import { contact, links } from '../../data/org';
 </BaseLayout>
 
 <style>
-  .bsb__hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    padding: 0;
-    margin: var(--space-4) 0 0;
-    list-style: none;
-  }
-
-  .bsb__hero-meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--color-pine-200);
-  }
-
-  .bsb__hero-meta-icon {
-    color: var(--color-sunset-300);
-  }
-
   .bsb__hero-actions {
     display: flex;
     flex-wrap: wrap;

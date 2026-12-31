@@ -1,8 +1,14 @@
 ---
 /**
- * Battle of Idaho - general tournament overview & 2027 planning page.
+ * Battle of Idaho: evergreen tournament overview & 2027 planning page.
  *
- * The 2026 event details remain archived at `/battle-of-idaho-2026/`.
+ * Owner context:
+ * - The 2026 event was moved out of navigation to `/battle-of-idaho-2026/`
+ *   (kept crawlable in robots.txt/sitemap for existing links) and `/teams/` was
+ *   removed.
+ * - Intentionally omits a food trucks section (not planned for 2027) and omits
+ *   the 2026 sponsor logo wall (no 2027 sponsors yet), while keeping a clear
+ *   "Sponsor Battle of Idaho" CTA and a Questions section at the bottom.
  */
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -15,6 +21,7 @@ import Card from '../../components/ui/Card.astro';
 import Grid from '../../components/ui/Grid.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
+import HeroMeta from '../../components/sections/tournament/HeroMeta.astro';
 import PricingTiers from '../../components/sections/tournament/PricingTiers.astro';
 import {
   battleOverview,
@@ -40,20 +47,13 @@ import { contact, links } from '../../data/org';
     title={battleOverview.title}
     lede={battleOverview.lede}
   >
-    <ul class="boi__hero-meta">
-      <li class="boi__hero-meta-item">
-        <span class="boi__hero-meta-icon"><Icon name="calendar" /></span>
-        {battleOverview.targetDates}
-      </li>
-      <li class="boi__hero-meta-item">
-        <span class="boi__hero-meta-icon"><Icon name="pin" /></span>
-        {battleOverview.location}, {battleOverview.city}
-      </li>
-      <li class="boi__hero-meta-item">
-        <span class="boi__hero-meta-icon"><Icon name="users" /></span>
-        Youth Open · Adult Mixed · Adult Open
-      </li>
-    </ul>
+    <HeroMeta
+      items={[
+        { icon: 'calendar', text: battleOverview.targetDates },
+        { icon: 'pin', text: `${battleOverview.location}, ${battleOverview.city}` },
+        { icon: 'users', text: 'Youth Open · Adult Mixed · Adult Open' },
+      ]}
+    />
 
     <div class="boi__hero-actions">
       <Button href="#questions" variant="solid" size="lg">
@@ -228,28 +228,6 @@ import { contact, links } from '../../data/org';
 </BaseLayout>
 
 <style>
-  .boi__hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    padding: 0;
-    margin: var(--space-4) 0 0;
-    list-style: none;
-  }
-
-  .boi__hero-meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--color-pine-200);
-  }
-
-  .boi__hero-meta-icon {
-    color: var(--color-sunset-300);
-  }
-
   .boi__hero-actions {
     display: flex;
     flex-wrap: wrap;

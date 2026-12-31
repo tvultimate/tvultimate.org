@@ -1,0 +1,74 @@
+---
+/**
+ * Closing inverse contact band shared by `/play/` and `/bsu/`.
+ * Always refers to the community server by its exact name:
+ * "Ultimate in the Treasure Valley" Discord.
+ */
+
+import Section from '../ui/Section.astro';
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Button from '../ui/Button.astro';
+import { contact } from '../../data/org';
+import { treasureValleyDiscord } from '../../data/play';
+---
+
+<Section tone="inverse">
+  <Container>
+    <div class="play-help">
+      <div>
+        <Eyebrow>Questions?</Eyebrow>
+        <h2 class="play-help__title">Not sure where to start?</h2>
+        <p class="play-help__text">
+          Hop into the "Ultimate in the Treasure Valley" Discord or email us at{' '}
+          <a class="play-help__link" href={`mailto:${contact.general.email}`}>
+            {contact.general.email}
+          </a>{' '}
+          and we will help point you to the right field.
+        </p>
+      </div>
+
+      <div class="play-help__actions">
+        <Button href={treasureValleyDiscord} variant="solid" size="lg" external>
+          Join the Discord
+        </Button>
+        <Button href={`mailto:${contact.general.email}`} variant="quiet" size="lg">
+          Email {contact.general.email}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .play-help {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .play-help__title {
+    font-size: var(--text-2xl);
+    margin-block: var(--space-3) var(--space-3);
+  }
+
+  .play-help__text {
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-pine-100);
+    max-inline-size: var(--layout-measure);
+  }
+
+  .play-help__link {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: 650;
+    color: var(--color-disc-300);
+  }
+
+  .play-help__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+</style>

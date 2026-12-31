@@ -1,0 +1,144 @@
+---
+/**
+ * Shared 2-column opportunity card grid used by both `/play/` (public
+ * directory) and `/bsu/` (hidden BSU halftime QR landing page), as well as
+ * their Local Tournaments sections.
+ *
+ * Keeping one presentational component guarantees card framing, image crop
+ * positions (e.g. left-aligned Battle of Idaho action shot), and button
+ * spacing never drift between the two landing pages.
+ */
+
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+import type { PlayOpportunity } from '../../data/play';
+
+export interface OpportunityCardItem extends PlayOpportunity {
+  secondaryCta?: string;
+  secondaryHref?: string;
+}
+
+interface Props {
+  items: readonly OpportunityCardItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="opp-grid">
+  {
+    items.map((item) => (
+      <Card as="article" class="opp-card">
+        {item.image && (
+          <figure class="opp-card__media">
+            <img
+              style={
+                item.image.position
+                  ? `object-position: ${item.image.position}`
+                  : undefined
+              }
+              src={item.image.src}
+              alt={item.image.alt}
+              width={item.image.width}
+              height={item.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+        <div class="opp-card__body">
+          <p class="opp-card__eyebrow">{item.eyebrow}</p>
+          <h3 class="opp-card__title">{item.title}</h3>
+          <p class="opp-card__text">{item.body}</p>
+          <div class="opp-card__action">
+            <Button
+              href={item.href}
+              variant="outline"
+              size="md"
+              external={item.external}
+            >
+              {item.cta}
+            </Button>
+            {item.secondaryHref && item.secondaryCta && (
+              <Button
+                href={item.secondaryHref}
+                variant="quiet"
+                size="md"
+                external
+              >
+                {item.secondaryCta}
+              </Button>
+            )}
+          </div>
+        </div>
+      </Card>
+    ))
+  }
+</div>
+
+<style>
+  .opp-grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-start: var(--space-5);
+  }
+
+  .opp-card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    block-size: 100%;
+  }
+
+  .opp-card__media {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-sunken);
+  }
+
+  .opp-card__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .opp-card__body {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .opp-card__eyebrow {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-warm);
+  }
+
+  .opp-card__title {
+    font-size: var(--text-lg);
+  }
+
+  .opp-card__text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .opp-card__action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .opp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

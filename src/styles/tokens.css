@@ -293,3 +293,97 @@
   --btn-quiet-line: color-mix(in oklab, var(--color-pine-200) 40%, transparent);
   --btn-quiet-bg-hover: color-mix(in oklab, var(--color-pine-50) 12%, transparent);
 }
+
+/*
+ * Partner club theme: Seven Devils (purple primary + pink secondary).
+ * Declared here so club pages never hard-code hex literals and every token
+ * pair stays auditable in one place.
+ */
+.theme-devils {
+  --color-devils-purple-950: #150726;
+  --color-devils-purple-900: #1e0b36;
+  --color-devils-purple-800: #2b114c;
+  --color-devils-purple-700: #4c1d95;
+  --color-devils-purple-600: #5b21b6;
+  --color-devils-purple-500: #6d28d9;
+  --color-devils-purple-400: #7c3aed;
+  --color-devils-purple-200: #e9d5ff;
+  --color-devils-purple-100: #f3e8ff;
+  --color-devils-purple-50: #faf7fd;
+
+  --color-devils-pink-700: #9d174d;
+  --color-devils-pink-600: #be185d;
+  --color-devils-pink-500: #db2777;
+  --color-devils-pink-400: #f472b6;
+  --color-devils-pink-300: #f9a8d4;
+  --color-devils-pink-100: #fce7f3;
+
+  --surface-page: var(--color-devils-purple-50);
+  --surface-raised: var(--surface-bright);
+  --surface-sunken: #f2eaf9;
+  --surface-inverse: var(--color-devils-purple-900);
+  --surface-inverse-soft: var(--color-devils-purple-800);
+
+  --surface-accent: var(--color-devils-purple-600);
+  --surface-accent-hover: var(--color-devils-purple-700);
+  --surface-accent-soft: var(--color-devils-purple-100);
+  --surface-accent-ink: #2e1065;
+
+  --surface-warm: var(--color-devils-pink-100);
+  --surface-warm-ink: var(--color-devils-pink-700);
+
+  --text-primary: #1f1235;
+  --text-secondary: #4a3a66;
+  --text-tertiary: #634f82;
+  --text-accent: var(--color-devils-purple-500);
+  --text-warm: var(--color-devils-pink-600);
+  --text-link: var(--color-devils-purple-500);
+
+  --line-subtle: color-mix(in oklab, var(--color-devils-purple-400) 20%, transparent);
+  --line-default: color-mix(in oklab, var(--color-devils-purple-400) 38%, transparent);
+  --line-accent: color-mix(in oklab, var(--color-devils-pink-500) 45%, transparent);
+
+  --btn-solid-bg: var(--color-devils-purple-600);
+  --btn-solid-bg-hover: var(--color-devils-purple-700);
+  --btn-solid-ink: var(--surface-bright);
+
+  --btn-outline-ink: var(--color-devils-purple-600);
+  --btn-outline-ink-hover: #2e1065;
+  --btn-outline-line: color-mix(in oklab, var(--color-devils-purple-400) 45%, transparent);
+  --btn-outline-line-hover: var(--color-devils-pink-600);
+  --btn-outline-bg-hover: var(--color-devils-purple-100);
+
+  --btn-quiet-ink: var(--color-devils-purple-500);
+  --btn-quiet-ink-hover: var(--color-devils-pink-600);
+  --btn-quiet-line: color-mix(in oklab, var(--color-devils-purple-500) 40%, transparent);
+  --btn-quiet-bg-hover: var(--color-devils-purple-100);
+
+  --focus-ring-color: var(--color-devils-pink-500);
+}
+
+.theme-devils .on-inverse {
+  --surface-page: var(--color-devils-purple-900);
+  --surface-raised: var(--color-devils-purple-800);
+  --surface-sunken: var(--color-devils-purple-950);
+  --text-primary: var(--color-devils-purple-50);
+  --text-secondary: var(--color-devils-purple-200);
+  --text-tertiary: #d8b4fe;
+  --text-accent: var(--color-devils-pink-300);
+  --text-warm: var(--color-devils-pink-300);
+  --text-link: var(--color-devils-pink-300);
+  --line-subtle: color-mix(in oklab, var(--color-devils-pink-400) 30%, transparent);
+
+  --btn-solid-bg: var(--color-devils-pink-400);
+  --btn-solid-bg-hover: var(--color-devils-pink-300);
+  --btn-solid-ink: var(--color-devils-purple-900);
+
+  --btn-outline-ink: var(--color-devils-purple-50);
+  --btn-outline-ink-hover: var(--color-devils-pink-300);
+  --btn-outline-line: color-mix(in oklab, var(--color-devils-pink-400) 55%, transparent);
+  --btn-outline-line-hover: var(--color-devils-pink-300);
+
+  --btn-quiet-ink: var(--color-devils-purple-100);
+  --btn-quiet-ink-hover: var(--color-devils-pink-300);
+  --btn-quiet-line: color-mix(in oklab, var(--color-devils-pink-400) 45%, transparent);
+  --btn-quiet-bg-hover: color-mix(in oklab, var(--color-devils-pink-400) 16%, transparent);
+}

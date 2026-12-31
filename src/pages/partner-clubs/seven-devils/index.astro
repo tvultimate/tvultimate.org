@@ -1,7 +1,15 @@
 ---
 /**
- * Seven Devils - women's partner club page.
- * Styled in Seven Devils' own purple (primary) and pink (secondary) palette.
+ * Seven Devils: women's partner club page.
+ *
+ * Owner context:
+ * - Listed first under Partner Clubs in nav and on `/partner-clubs/`.
+ * - Uses `.theme-devils` from `src/styles/tokens.css` (purple primary, pink
+ *   secondary) instead of TVU pine green.
+ * - Gallery order is chronological (2026 Roster -> Solstice -> Ski Town ->
+ *   Sectionals -> Northwest Regionals), with Northwest Regionals spanning full
+ *   width horizontally so there is no empty whitespace below it.
+ * - Social links use clean icon buttons (`SocialIcon`) instead of text links.
  */
 
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -66,7 +74,7 @@ const gallery = [
   title="Seven Devils | Treasure Valley Ultimate"
   description={sevenDevils.intro}
 >
-  <div class="sd-theme">
+  <div class="theme-devils">
     <PageHero class="sd-hero-banner">
       <div class="sd-hero">
         <div class="sd-hero__logo-plate">
@@ -226,82 +234,6 @@ const gallery = [
 </BaseLayout>
 
 <style>
-  /*
-   * Seven Devils team theme: purple primary + pink secondary, overriding the
-   * TVU pine/sunset semantic tokens strictly inside this page.
-   */
-  .sd-theme {
-    --surface-page: #faf7fd;
-    --surface-raised: #ffffff;
-    --surface-sunken: #f2eaf9;
-    --surface-inverse: #1e0b36;
-    --surface-inverse-soft: #2b114c;
-
-    --surface-accent: #5b21b6;
-    --surface-accent-hover: #4c1d95;
-    --surface-accent-soft: #f3e8ff;
-    --surface-accent-ink: #2e1065;
-
-    --surface-warm: #fce7f3;
-    --surface-warm-ink: #9d174d;
-
-    --text-primary: #1f1235;
-    --text-secondary: #4a3a66;
-    --text-tertiary: #634f82;
-    --text-accent: #6d28d9;
-    --text-warm: #be185d;
-    --text-link: #6d28d9;
-
-    --line-subtle: color-mix(in oklab, #7c3aed 20%, transparent);
-    --line-default: color-mix(in oklab, #7c3aed 38%, transparent);
-    --line-accent: color-mix(in oklab, #db2777 45%, transparent);
-
-    --btn-solid-bg: #5b21b6;
-    --btn-solid-bg-hover: #4c1d95;
-    --btn-solid-ink: #ffffff;
-
-    --btn-outline-ink: #5b21b6;
-    --btn-outline-ink-hover: #2e1065;
-    --btn-outline-line: color-mix(in oklab, #7c3aed 45%, transparent);
-    --btn-outline-line-hover: #be185d;
-    --btn-outline-bg-hover: #f3e8ff;
-
-    --btn-quiet-ink: #6d28d9;
-    --btn-quiet-ink-hover: #be185d;
-    --btn-quiet-line: color-mix(in oklab, #6d28d9 40%, transparent);
-    --btn-quiet-bg-hover: #f3e8ff;
-
-    --focus-ring-color: #db2777;
-  }
-
-  /* Restate dark-ground purple + pink tokens inside the hero banner. */
-  .sd-theme :global(.on-inverse) {
-    --surface-page: #1e0b36;
-    --surface-raised: #2b114c;
-    --surface-sunken: #150726;
-    --text-primary: #faf5ff;
-    --text-secondary: #e9d5ff;
-    --text-tertiary: #d8b4fe;
-    --text-accent: #f9a8d4;
-    --text-warm: #f9a8d4;
-    --text-link: #f9a8d4;
-    --line-subtle: color-mix(in oklab, #f472b6 30%, transparent);
-
-    --btn-solid-bg: #f472b6;
-    --btn-solid-bg-hover: #f9a8d4;
-    --btn-solid-ink: #1e0b36;
-
-    --btn-outline-ink: #faf5ff;
-    --btn-outline-ink-hover: #f9a8d4;
-    --btn-outline-line: color-mix(in oklab, #f472b6 55%, transparent);
-    --btn-outline-line-hover: #f9a8d4;
-
-    --btn-quiet-ink: #f3e8ff;
-    --btn-quiet-ink-hover: #f9a8d4;
-    --btn-quiet-line: color-mix(in oklab, #f472b6 45%, transparent);
-    --btn-quiet-bg-hover: color-mix(in oklab, #f472b6 16%, transparent);
-  }
-
   .sd-hero {
     display: flex;
     flex-direction: column;
@@ -314,9 +246,9 @@ const gallery = [
     inline-size: 6.5rem;
     block-size: 6.5rem;
     padding: var(--space-2);
-    background: #ffffff;
+    background: var(--surface-bright);
     border-radius: 50%;
-    border: var(--border-width-thick) solid #f472b6;
+    border: var(--border-width-thick) solid var(--color-devils-pink-400);
     box-shadow: var(--shadow-md);
     display: grid;
     place-items: center;
@@ -338,11 +270,11 @@ const gallery = [
 
   .sd-hero__title {
     font-size: var(--text-3xl);
-    color: #faf5ff;
+    color: var(--text-primary);
   }
 
   .sd-hero__lede {
-    color: #e9d5ff;
+    color: var(--text-secondary);
   }
 
   .sd-hero__actions {
@@ -431,21 +363,21 @@ const gallery = [
   }
 
   .sd-social-btn:hover {
-    color: #ffffff;
+    color: var(--surface-bright);
     background: var(--surface-accent);
     border-color: var(--surface-accent);
   }
 
   .sd-social-btn--inverse {
-    color: #faf5ff;
-    background: color-mix(in oklab, #f472b6 18%, transparent);
-    border-color: color-mix(in oklab, #f472b6 50%, transparent);
+    color: var(--color-devils-purple-50);
+    background: color-mix(in oklab, var(--color-devils-pink-400) 18%, transparent);
+    border-color: color-mix(in oklab, var(--color-devils-pink-400) 50%, transparent);
   }
 
   .sd-social-btn--inverse:hover {
-    color: #1e0b36;
-    background: #f472b6;
-    border-color: #f472b6;
+    color: var(--color-devils-purple-900);
+    background: var(--color-devils-pink-400);
+    border-color: var(--color-devils-pink-400);
   }
 
   .sd-stats {

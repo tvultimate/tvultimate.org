@@ -1,9 +1,26 @@
 /**
- * Shared data for `/play/` (public directory) and `/bsu/` (hidden BSU halftime
- * showcase QR landing page).
+ * Shared data for `/play/` and `/bsu/`.
+ *
+ * Owner context & goals:
+ * - `/play/` is the public, nav-linked directory with equal representation
+ *   across all Boise / Meridian / Nampa / Treasure Valley playing options.
+ *   It is also the primary local SEO and Google Ad Grants recruiting landing
+ *   page (paired with `/what-is-ultimate/` for brand-new players).
+ * - `/bsu/` is a hidden (`noindex`, unlisted) QR-code landing page created for
+ *   the Boise State Women's Basketball halftime mini-ultimate showcase. It
+ *   spotlights Mamu Zaldi first, then lists local options for non-students.
+ * - Always call the community server the "Ultimate in the Treasure Valley"
+ *   Discord (not "Boise Ultimate Discord").
+ * - Keep "High School Ultimate" (not "High School & Youth") on the card.
+ * - Do NOT claim Seven Devils "never makes cuts" (they may hold tryouts/cuts
+ *   in future seasons).
+ * - Battle of Idaho's action photo has players on the left edge, so crop with
+ *   `position: 'left bottom'`.
  */
 
 import { images } from './org';
+
+export const treasureValleyDiscord = 'https://discord.gg/3fftzfpkUT';
 
 export const generalPlayHero = {
   eyebrow: 'Boise · Meridian · Nampa · Treasure Valley',
@@ -33,6 +50,7 @@ export const mamuZaldi = {
     width: 362,
     height: 623,
     alt: 'A Boise State Mamu Zaldi player skying high for a catch in a white Mamu Zaldi jersey.',
+    position: 'center 15%',
   },
 } as const;
 

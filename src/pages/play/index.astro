@@ -1,8 +1,13 @@
 ---
 /**
- * `/play/` - Public "Play Ultimate in the Treasure Valley" directory page,
- * linked in the main navigation with equal representation across city league,
- * pickup, youth, college, and club teams.
+ * `/play/`: Public "Ultimate Frisbee in Boise & the Treasure Valley" directory.
+ *
+ * Owner context: linked in the main nav ("Play Ultimate") with equal
+ * representation across city league, pickup, high school, BSU Mamu Zaldi,
+ * Seven Devils, and Sawtooth, followed by Local Tournaments and a local Boise /
+ * Meridian / Nampa FAQ to lift organic search rankings and serve Google Ad
+ * Grants traffic. Do not include a BUS link in the hero; keep the hero focused
+ * on the "Ultimate in the Treasure Valley" Discord and `/what-is-ultimate/`.
  */
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -11,16 +16,16 @@ import Section from '../../components/ui/Section.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import Button from '../../components/ui/Button.astro';
-import Card from '../../components/ui/Card.astro';
-import Eyebrow from '../../components/ui/Eyebrow.astro';
+import OpportunityGrid from '../../components/sections/OpportunityGrid.astro';
+import PlayHelpBand from '../../components/sections/PlayHelpBand.astro';
 import {
   generalPlayHero,
   mamuZaldi,
   communityOpportunities,
   localTournaments,
   playFaq,
+  treasureValleyDiscord,
 } from '../../data/play';
-import { contact } from '../../data/org';
 
 const allOpportunities = [
   ...communityOpportunities.slice(0, 3),
@@ -50,7 +55,7 @@ const allOpportunities = [
     lede={generalPlayHero.lede}
   >
     <div class="play-hero__actions">
-      <Button href="https://discord.gg/3fftzfpkUT" variant="solid" size="lg" external>
+      <Button href={treasureValleyDiscord} variant="solid" size="lg" external>
         Join "Ultimate in the Treasure Valley" Discord
       </Button>
       <Button href="/what-is-ultimate/" variant="quiet" size="lg">
@@ -65,56 +70,9 @@ const allOpportunities = [
       <SectionHeader
         eyebrow="Find your field"
         title="Ways to play in Boise & the Treasure Valley"
-        lede="Every level of ultimate in one place - from welcoming pickup games and city leagues to youth programs, college club, and regional competition."
+        lede="Every level of ultimate in one place, from welcoming pickup games and city leagues to youth programs, college club, and regional competition."
       />
-
-      <div class="opp-grid">
-        {
-          allOpportunities.map((item) => (
-            <Card as="article" class="opp-card">
-              {item.image && (
-                <figure class="opp-card__media">
-                  <img
-                    class={item.id === 'mamu-zaldi' ? 'opp-card__img--top' : undefined}
-                    style={'position' in item.image && item.image.position ? `object-position: ${item.image.position}` : undefined}
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              )}
-              <div class="opp-card__body">
-                <p class="opp-card__eyebrow">{item.eyebrow}</p>
-                <h3 class="opp-card__title">{item.title}</h3>
-                <p class="opp-card__text">{item.body}</p>
-                <div class="opp-card__action">
-                  <Button
-                    href={item.href}
-                    variant="outline"
-                    size="md"
-                    external={item.external}
-                  >
-                    {item.cta}
-                  </Button>
-                  {'secondaryHref' in item && item.secondaryHref && (
-                    <Button
-                      href={item.secondaryHref}
-                      variant="quiet"
-                      size="md"
-                      external
-                    >
-                      {item.secondaryCta}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </Card>
-          ))
-        }
-      </div>
+      <OpportunityGrid items={allOpportunities} />
     </Container>
   </Section>
 
@@ -126,47 +84,11 @@ const allOpportunities = [
         title="Local Tournaments"
         lede="Two annual Treasure Valley Ultimate tournaments hosted right here in Meridian."
       />
-
-      <div class="opp-grid">
-        {
-          localTournaments.map((item) => (
-            <Card as="article" class="opp-card">
-              {item.image && (
-                <figure class="opp-card__media">
-                  <img
-                    style={item.image.position ? `object-position: ${item.image.position}` : undefined}
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              )}
-              <div class="opp-card__body">
-                <p class="opp-card__eyebrow">{item.eyebrow}</p>
-                <h3 class="opp-card__title">{item.title}</h3>
-                <p class="opp-card__text">{item.body}</p>
-                <div class="opp-card__action">
-                  <Button
-                    href={item.href}
-                    variant="outline"
-                    size="md"
-                    external={item.external}
-                  >
-                    {item.cta}
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          ))
-        }
-      </div>
+      <OpportunityGrid items={localTournaments} />
     </Container>
   </Section>
 
-  <!-- Local FAQ -->
+  <!-- Local Boise / Meridian / Nampa FAQ (supports local SEO) -->
   <Section id="faq" tone="page">
     <Container>
       <SectionHeader
@@ -187,38 +109,7 @@ const allOpportunities = [
     </Container>
   </Section>
 
-  <!-- Closing help band -->
-  <Section tone="inverse">
-    <Container>
-      <div class="play-help">
-        <div>
-          <Eyebrow>Questions?</Eyebrow>
-          <h2 class="play-help__title">Not sure where to start?</h2>
-          <p class="play-help__text">
-            Hop into the "Ultimate in the Treasure Valley" Discord or email us at{' '}
-            <a class="play-help__link" href={`mailto:${contact.general.email}`}>
-              {contact.general.email}
-            </a>{' '}
-            and we will help point you to the right field.
-          </p>
-        </div>
-
-        <div class="play-help__actions">
-          <Button
-            href="https://discord.gg/3fftzfpkUT"
-            variant="solid"
-            size="lg"
-            external
-          >
-            Join the Discord
-          </Button>
-          <Button href={`mailto:${contact.general.email}`} variant="quiet" size="lg">
-            Email {contact.general.email}
-          </Button>
-        </div>
-      </div>
-    </Container>
-  </Section>
+  <PlayHelpBand />
 </BaseLayout>
 
 <style>
@@ -227,70 +118,6 @@ const allOpportunities = [
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-block-start: var(--space-4);
-  }
-
-  .opp-grid {
-    display: grid;
-    gap: var(--space-5);
-    margin-block-start: var(--space-5);
-  }
-
-  .opp-card {
-    display: grid;
-    gap: var(--space-4);
-    align-content: start;
-    block-size: 100%;
-  }
-
-  .opp-card__media {
-    margin: 0;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: var(--surface-sunken);
-  }
-
-  .opp-card__media img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-
-  /* Keep the sky-catch disc and player framed cleanly in the landscape card. */
-  .opp-card__img--top {
-    object-position: center 15%;
-  }
-
-  .opp-card__body {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-  }
-
-  .opp-card__eyebrow {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
-    color: var(--text-warm);
-  }
-
-  .opp-card__title {
-    font-size: var(--text-lg);
-  }
-
-  .opp-card__text {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--text-secondary);
-  }
-
-  .opp-card__action {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-block-start: var(--space-2);
   }
 
   .play-faq {
@@ -323,39 +150,7 @@ const allOpportunities = [
     max-inline-size: var(--layout-measure);
   }
 
-  .play-help {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .play-help__title {
-    font-size: var(--text-2xl);
-    margin-block: var(--space-3) var(--space-3);
-  }
-
-  .play-help__text {
-    font-size: var(--text-md);
-    line-height: var(--leading-relaxed);
-    color: var(--color-pine-100);
-    max-inline-size: var(--layout-measure);
-  }
-
-  .play-help__link {
-    display: inline-block;
-    padding-block: var(--space-2);
-    font-weight: 650;
-    color: var(--color-disc-300);
-  }
-
-  .play-help__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    align-items: center;
-  }
-
   @media (min-width: 48rem) {
-    .opp-grid,
     .play-faq {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
